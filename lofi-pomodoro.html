@@ -1240,19 +1240,12 @@ async function doSignup() {
   setMsg('suMsg','Creating account…','');
 
   // check username not taken
-  const { data: existing } = await sb.from('profiles').select('id').eq('username', username).maybeSingle();
+  const { data: existing } = await sb.rpc('username_taken', { p_username: username });
   if (existing) return setMsg('suMsg','That username is already taken.','err');
 
-  // create auth user
-  const { data, error } = await sb.auth.signUp({ email, password: pass });
+  // create auth user; the database creates the profile row from this username
+  const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { username } } });
   if (error) return setMsg('suMsg', error.message, 'err');
-
-  // insert profile row
-  await sb.from('profiles').insert({
-    id:       data.user.id,
-    username: username,
-    email:    email,
-  });
 
   setMsg('suMsg','Account created! Welcome, '+username+' ✿','ok');
   currentUser    = data.user;
@@ -1270,13 +1263,14 @@ async function doLogin() {
 
   setMsg('liMsg','Signing in…','');
 
-  // look up email by username
-  const { data: profile, error: profileErr } = await sb
-    .from('profiles').select('email').eq('username', username).maybeSingle();
-  if (profileErr || !profile) return setMsg('liMsg','No account found for that username.','err');
-
-  const { data, error } = await sb.auth.signInWithPassword({ email: profile.email, password: pass });
-  if (error) return setMsg('liMsg','Incorrect password.','err');
+  // the username-login function checks the password, so emails are never sent to the browser
+  const { data: tokens, error: loginErr } = await sb.functions.invoke('username-login', { body: { username, password: pass } });
+  if (loginErr) {
+    const reply = loginErr.context instanceof Response ? await loginErr.context.json().catch(() => ({})) : {};
+    return setMsg('liMsg', reply.error || 'Could not sign in. Please check your connection and try again.', 'err');
+  }
+  const { data, error } = await sb.auth.setSession(tokens);
+  if (error) return setMsg('liMsg', error.message, 'err');
 
   await onSignedIn(data.user);
   setMsg('liMsg','Welcome back, '+username+'! ✿','ok');
@@ -1372,8 +1366,9 @@ function updateAcctBtns(prof) {
   if (session) await onSignedIn(session.user);
 
   // listen for auth state changes (e.g. tab focus after password reset)
-  sb.auth.onAuthStateChange(async (event, session) => {
-    if (event === 'SIGNED_IN' && session) await onSignedIn(session.user);
+  sb.auth.onAuthStateChange((event, session) => {
+    // deferred: calling Supabase inside this callback can lock up setSession
+    if (event === 'SIGNED_IN' && session) setTimeout(() => onSignedIn(session.user), 0);
     if (event === 'SIGNED_OUT') { currentUser=null; currentProfile=null; updateAcctBtns(null); }
   });
 })();
