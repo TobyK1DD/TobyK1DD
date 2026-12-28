@@ -125,7 +125,22 @@
     .state-msg { text-align:center; padding:60px 24px; }
     .state-msg h2 { font-size:1.6rem; color:var(--primary); margin-bottom:10px; }
     .state-msg p { color:var(--text-mid); font-size:0.9rem; }
+    .status-note { font-size:0.85rem; font-weight:700; padding:8px 14px; margin-bottom:16px; border-radius:6px; background:#f6c14e; color:#000; }
+    .post-toc { border:3px solid var(--border); border-radius:8px; background:var(--bg-card); padding:12px 18px; margin-bottom:22px; }
+    .post-toc summary { font-weight:700; cursor:pointer; color:var(--text); }
+    .post-toc ol { padding-left:22px; margin-top:8px; }
+    .post-toc .toc-sub { margin-left:18px; }
+    .post-toc a { color:var(--primary); font-size:0.9rem; line-height:1.8; }
+    .post-body-content h1, .post-body-content h2, .post-body-content h3 { scroll-margin-top:72px; }
+    .post-nav { display:flex; justify-content:space-between; gap:14px; margin-top:18px; }
+    .post-nav a { flex:0 1 48%; font-size:0.85rem; font-weight:700; color:var(--text); text-decoration:none; padding:12px 16px; border:3px solid var(--border); border-radius:8px; background:var(--bg-soft); }
+    .post-nav a:hover { border-color:var(--primary); }
+    .post-nav a:last-child { margin-left:auto; text-align:right; }
+    .post-nav small { display:block; opacity:0.6; margin-bottom:2px; }
+    a.tag { text-decoration:none; }
   </style>
+  <link rel="stylesheet" href="blog-content.css">
+  <script src="blog-shared.js"></script>
 </head>
 <body>
 
@@ -303,7 +318,7 @@ async function loadPost() {
   // ── Dynamic og / twitter meta ──────────────────────────────────────────
   // Updates tags so Discord, Twitter, and Slack show the real post title
   // and description when someone shares the link
-  const excerpt  = (post.content || '').replace(/<[^>]+>/g, '').replace(/\s+/g,' ').trim().slice(0, 200);
+  const excerpt  = (post.excerpt || htmlToText(post.content)).slice(0, 200);
   const ogImage  = (post.images && post.images.length) ? post.images[0] : 'https://tobyk1dd.com/og-image.png';
   const ogUrl    = window.location.href;
 
@@ -334,17 +349,17 @@ async function loadPost() {
     .join('');
 
   // Tags
-  const tagsHtml = (post.tags||[]).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+  const tagsHtml = (post.tags||[]).map(t => `<a class="tag" href="Blog.html?tag=${encodeURIComponent(t)}">${esc(t)}</a>`).join('');
 
   // Date
-  const dateStr = new Date(post.created_at).toLocaleDateString('en-GB', {
+  const dateStr = postDate(post).toLocaleDateString('en-GB', {
     day:'numeric', month:'long', year:'numeric'
   });
 
   // Admin controls
   const adminHtml = isAdmin
     ? `<div style="margin-top:20px;padding-top:16px;border-top:3px solid var(--border);display:flex;gap:10px">
-        <a href="Blog.html" class="btn" style="font-size:0.8rem;padding:7px 16px" onclick="sessionStorage.setItem('editPostId','${esc(postId)}')">✏️ Edit post</a>
+        <a href="Blog.html?edit=${encodeURIComponent(postId)}" class="btn" style="font-size:0.8rem;padding:7px 16px">✏️ Edit post</a>
        </div>` : '';
 
   // Share row
@@ -356,10 +371,16 @@ async function loadPost() {
     <button class="share-btn" onclick="navigator.clipboard.writeText(window.location.href);toast('Link copied ✓')">🔗 Copy link</button>
   </div>`;
 
+  // Only the admin can load a post that is not live yet
+  const status = postStatus(post);
+  const statusHtml = status === 'published' ? '' :
+    `<p class="status-note">${status === 'draft' ? 'Draft preview. Readers cannot see this post.' : 'Scheduled. Readers will see this from ' + postDate(post).toLocaleString('en-GB', { dateStyle:'medium', timeStyle:'short' }) + '.'}</p>`;
+
   document.getElementById('post-inner').innerHTML = `
+    ${statusHtml}
     ${heroHtml}
     <div class="post-meta-row">
-      <span class="post-date-full">${dateStr}</span>
+      <span class="post-date-full">${dateStr} · ${readingTime(post.content)}</span>
       ${tagsHtml}
     </div>
     <h1 class="post-title-full">${esc(post.title)}</h1>
@@ -370,12 +391,39 @@ async function loadPost() {
 
   document.getElementById('post-win').style.display = 'flex';
 
+  buildContents();
+  loadNeighbours(post);
+
   // Init polls within content
   await initPollsInPost(document.getElementById('post-inner'));
 
   // Load comments
   document.getElementById('post-comments-section').style.display = 'block';
   await loadComments();
+}
+
+// ── Contents list, for posts with three or more headings ──
+function buildContents() {
+  const body = document.querySelector('.post-body-content');
+  const heads = [...body.querySelectorAll('h1,h2,h3')].filter(h => h.textContent.trim());
+  if (heads.length < 3) return;
+  const top = Math.min(...heads.map(h => +h.tagName[1]));
+  const items = heads.map((h, i) => {
+    h.id = 'section-' + (i + 1);
+    return `<li class="${+h.tagName[1] > top ? 'toc-sub' : ''}"><a href="#${h.id}">${esc(h.textContent.trim())}</a></li>`;
+  }).join('');
+  body.insertAdjacentHTML('beforebegin', `<details class="post-toc" open><summary>In this post</summary><ol>${items}</ol></details>`);
+}
+
+// ── Older and newer posts ──────────────────
+async function loadNeighbours(post) {
+  if (postStatus(post) !== 'published') return;
+  const { data } = await db.from('blog_posts').select('*');
+  const list = (data || []).filter(p => postStatus(p) === 'published').sort((a, b) => postDate(a) - postDate(b));
+  const at = list.findIndex(p => p.id === post.id);
+  const link = (p, label) => p ? `<a href="post.html?id=${esc(p.id)}"><small>${label}</small>${esc(p.title)}</a>` : '';
+  const html = link(list[at - 1], '← Older') + link(list[at + 1], 'Newer →');
+  if (html) document.getElementById('post-win').insertAdjacentHTML('afterend', `<nav class="post-nav" aria-label="More posts">${html}</nav>`);
 }
 
 function showError(msg, showBack) {
