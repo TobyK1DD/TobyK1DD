@@ -71,30 +71,59 @@ button.main{background:var(--ink);color:var(--on)}
 @keyframes fade{from{opacity:0}}@keyframes pop{from{transform:scale(.7);opacity:0}}
 .lost .card{box-shadow:0 8px 0 #ff5c8a}.lost .rib{justify-content:center}.lost .row i{font-size:clamp(14px,5vw,24px);width:1.55em;flex:0 1 1.55em;box-shadow:inset 0 0 0 2px #1c122030}.lost .row i.x{background:#ff5c8a;box-shadow:none}.lost .long i{font-size:clamp(11px,3.4vw,16px)}
 @media(max-height:500px){.card{width:min(100%,560px);padding:14px 18px;gap:8px}.card h2{font-size:24px}.card .count{font-size:44px;display:inline}.card pre{padding:6px 10px;font-size:13px;line-height:1.35}.card .acts .main{flex:1 1 130px!important;min-height:44px;font-size:16px}}
+#o-acct{position:absolute;right:0;top:0;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#o-acct svg{display:none}.play>header{position:relative}
+.link{border:0;background:none!important;min-height:0;padding:4px 2px;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.how .link{justify-self:start;font-weight:800;padding-block:8px}
+.card .x{position:absolute;right:12px;top:12px;min-height:44px;padding:4px 10px;border:0;font-size:15px}
+.card small,.soft{font-size:14px;line-height:1.45}.soft{color:#5b4f5e}
+.card .link{color:inherit}.x svg{display:block}.x[data-close]~h2{padding-inline:36px}.soft,.card p{text-wrap:balance}.tot{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tot div{background:#1c12200f;border-radius:12px;padding:8px 2px;font-size:13px;line-height:1.25}.tot b{display:block;font:400 24px/1.15 "Titan One",sans-serif}
+.best{background:#1c12200f;border-radius:12px;padding:10px 12px;font-weight:800;overflow-wrap:anywhere}.best small{display:block;font-weight:400}.best mark{background:var(--share);color:inherit;border-radius:4px;padding:0 1px}
+.card form{display:grid;gap:10px;text-align:left}.card label{display:grid;gap:4px;font-weight:700;font-size:15px}.card input{font:700 17px "Nunito Sans",sans-serif;min-height:48px;width:100%;border:2px solid #1c1220;border-radius:12px;padding:6px 12px;background:#fff;color:#1c1220}
+.card form .main{background:#1c1220;color:#fff;min-height:52px;font-size:18px}.note{background:#ffe14d59;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.4;text-align:left}
+.card .stack{display:grid;gap:8px}.card .stack button{color:#1c1220;border-color:#1c1220}
+.mon{display:flex;align-items:center;justify-content:space-between}.mon button{color:#1c1220;border-color:#1c1220;width:44px;padding:0}.mon b{font:400 19px "Titan One",sans-serif}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal span{font-size:13px;font-weight:700}.cal button{padding:0;min-height:42px;border-width:2px;border-color:#1c122040;color:#1c1220;border-radius:10px}.cal .got{background:var(--share)!important;border-color:transparent}.cal .now{border-color:#1c1220}.cal button:disabled{border-color:transparent;opacity:.4}
+#tut .card{padding-top:56px}#tut .rib{background:#1c1220;border-radius:16px;padding:12px;min-height:186px;align-content:start}#tut .rib i{font-size:20px;flex:0 1 1.7em}#tut .rib .new{animation:pop .4s}#tut .txt{min-height:78px;display:grid;align-content:center;font-size:17px;line-height:1.45}
+#tut .acts button{flex:1 1 110px;min-height:50px;font-size:17px}#tut .dots{position:absolute;left:20px;top:28px;display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:9px;background:#1c122033}.dots .on{background:#1c1220}
+@media(pointer:coarse) and (max-width:620px){#o-acct{position:static;max-width:96px}#o-acct,#o-help{padding-inline:10px;font-size:15px}}
+@media(pointer:coarse) and (min-width:621px) and (max-height:500px){#o-acct{position:static;order:4;min-height:36px;width:36px;flex:none;padding:0}#o-acct svg{display:block;margin:auto}#o-acct span{display:none}}
+@media(max-width:360px){.card{padding-inline:14px}.card .acts button:not(.main){flex:1 1 auto;padding-inline:6px;font-size:14px}.card pre{font-size:14px;line-height:1.4}}
+@media(pointer:coarse) and (min-width:621px) and (max-width:760px) and (max-height:500px){.play h1{display:none}}
+@media(max-height:700px){.card .count{font-size:54px}.card{gap:9px}}
+@media(max-height:500px){.card .count{font-size:44px}#tut .card{padding-top:14px;grid-template-columns:1fr 1fr;align-items:center;gap:8px 16px}#tut .rib{grid-row:1/4;min-height:0;height:100%}#tut .rib i{font-size:16px}#tut h2{padding-right:50px}#tut .dots{display:none}#s-form{grid-template-columns:1fr 1fr;gap:8px 12px}#s-form>p,#s-form>.main,#s-passl{grid-column:1/-1}.card input{min-height:42px}.card label{gap:2px}#tut .txt{min-height:0;font-size:15px}.cal button{min-height:32px}.cal{gap:3px}}
 .src{padding-block:18px max(18px,env(safe-area-inset-bottom));font-size:14px}.src a{color:inherit}
 </style>
 <main id="overlap">
 <div class="wrap play">
-  <header><h1>Overlap</h1><button id="o-help">How to play</button><p>Bridge the two words. Each word must start with the last two letters of the one before. Reach the goal in as few words as you can.</p><div class="seg" id="o-modes" role="group" aria-label="Puzzle"></div></header>
+  <header><h1>Overlap</h1><button id="o-help">How to play</button><button id="o-acct"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="6" r="4"/><path d="M2.5 18c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg><span></span></button><p>Bridge the two words. Each word must start with the last two letters of the one before. Reach the goal in as few words as you can.</p><div class="seg" id="o-modes" role="group" aria-label="Puzzle"></div></header>
   <div class="slab path"><div><small>Your chain</small><div class="rib" id="chain"></div></div><div><small id="o-need"></small><div class="rib" id="goal"></div></div></div>
   <div class="side">
     <form id="o-form"><input id="o-word" aria-label="Next word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24" enterkeyhint="go"><button class="main" id="o-add">Add</button></form>
     <div class="stat"><div><b id="o-used">0</b><span id="o-moves">moves</span></div><div><b id="o-par">–</b><span>par</span></div><div><b id="o-hints">0</b><span id="o-hword">hints</span></div></div>
     <p class="say" id="o-say" aria-live="polite">Loading the word list.</p>
     <div class="keys" id="keys" role="group" aria-label="Keyboard"></div>
-    <div class="acts"><button id="o-hint">Hint</button><button id="o-copy" class="main" hidden>Share result</button><button id="o-new">New puzzle</button></div>
+    <div class="acts"><button id="o-hint">Hint</button><button id="o-copy" class="main" hidden>Share result</button><button id="o-res" hidden>See results</button><button id="o-new">New puzzle</button><button id="o-past">Past dailies</button></div>
   </div>
 </div>
 <section class="how" id="how"><div class="wrap"><div class="slab"><div class="rib" id="o-demo" role="img" aria-label="Planet, ethic and icon joined by shared letters"></div></div>
-<div class="txt"><h2>How to play</h2><p>Planet ends in ET, so ethic can follow. Ethic ends in IC, so icon can follow. The yellow letters belong to both words.</p><p>You win when your last word ends in the two letters that start the goal. Words need at least four letters, and you can't repeat one.</p><p>Choose carefully, because a word stays once you add it. If no common words can get you from there to the goal, it's game over and you start the puzzle again. Nothing common starts with NG, so watch out for words ending in -ing.</p><p>Each hint adds one move to your score.</p></div></div></section>
+<div class="txt"><h2>How to play</h2><p>Planet ends in ET, so ethic can follow. Ethic ends in IC, so icon can follow. The yellow letters belong to both words.</p><p>You win when your last word ends in the two letters that start the goal. Words need at least four letters, and you can't repeat one.</p><p>Choose carefully, because a word stays once you add it. If no common words can get you from there to the goal, it's game over and you start the puzzle again. Nothing common starts with NG, so watch out for words ending in -ing.</p><p>Each hint adds one move to your score.</p><button class="link" id="h-tut">See the visual guide</button></div></div></section>
 <div class="wrap src">Par is the shortest route using common words. Rarer words count too, so par can be beaten. Words from SCOWL.</div>
 </main>
 <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="w-title" hidden><canvas id="sky" aria-hidden="true"></canvas>
-<div class="card"><h2 id="w-title">Congratulations!</h2><p><b class="count" id="w-count">0</b> <span class="unit" id="w-unit">moves</span></p><p id="w-par"></p><pre id="w-text"></pre>
-<div class="acts"><button class="main" id="w-share">Share result</button><button id="w-close">See my words</button><button id="w-new">New puzzle</button></div><p id="w-next"></p></div></div>
+<div class="card"><h2 id="w-title">Congratulations!</h2><p><b class="count" id="w-count">0</b> <span class="unit" id="w-unit">moves</span></p><p id="w-par"></p><div class="tot" id="w-tot"></div><pre id="w-text"></pre><div class="best" id="w-best" aria-live="polite" hidden></div>
+<div class="acts"><button class="main" id="w-share">Share result</button><button id="w-route">Reveal best route</button><button id="w-close">See my words</button><button id="w-new">New puzzle</button><button id="w-past">Past dailies</button></div><p id="w-next"></p>
+<p class="soft" id="w-join"><button class="link" data-auth="up">Sign up</button> or <button class="link" data-auth="in">sign in</button> to track your daily play and streaks</p></div></div>
 <div class="win lost" id="lost" role="dialog" aria-modal="true" aria-labelledby="l-title" aria-describedby="l-why" hidden>
 <div class="card"><h2 id="l-title">Game over</h2><div class="rib" id="l-word"></div><p id="l-why"></p><p id="l-count"></p>
-<div class="acts"><button class="main" id="l-restart">Restart</button><button id="l-new">New puzzle</button></div></div></div>
+<div class="acts"><button class="main" id="l-restart">Restart</button><button id="l-new">New puzzle</button><button id="l-past">Past dailies</button></div></div></div>
+<div class="win" id="past" role="dialog" aria-modal="true" aria-labelledby="p-title" hidden><div class="card"><button class="x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="p-title">Past dailies</h2>
+<div class="mon"><button id="p-back" aria-label="Previous month">&lt;</button><b id="p-month" aria-live="polite"></b><button id="p-fwd" aria-label="Next month">&gt;</button></div><div class="cal" id="p-cal"></div><p class="soft" id="p-note"></p></div></div>
+<div class="win" id="acct" role="dialog" aria-modal="true" aria-labelledby="a-title" hidden><div class="card"><button class="x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="a-title"></h2><div class="tot" id="a-tot"></div><p class="soft">Streaks and stats count daily puzzles finished on the day.</p>
+<div class="stack"><button id="a-past">Past dailies</button><button id="a-tut">Replay the tutorial</button><button id="a-out">Sign out</button></div></div></div>
+<div class="win" id="auth" role="dialog" aria-modal="true" aria-labelledby="s-title" hidden><div class="card"><button class="x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="s-title"></h2><p id="s-why"></p>
+<form id="s-form" novalidate><label id="s-namel">Name<input id="s-name" maxlength="20" autocomplete="off"></label><label>Email<input id="s-mail" type="email" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label id="s-passl">Password<input id="s-pass" type="password" autocomplete="off"></label>
+<p class="note" id="s-note" role="status"></p><button class="main" id="s-go"></button></form><p id="s-alt"></p></div></div>
+<div class="win" id="tut" role="dialog" aria-modal="true" aria-labelledby="t-title" hidden><div class="card"><div class="dots" id="t-dots" aria-hidden="true"></div><button class="x" id="t-skip">Skip</button><div class="rib" id="t-rib"></div><h2 id="t-title"></h2><div class="txt" id="t-text" aria-live="polite"></div><div class="acts" id="t-acts"></div></div></div>
 
 <script id="words" type="text/plain">aalii Aardvark aardvarks aardwolf aardwolves abaca abacas abacist Aback Abacus Abacuses abaft abalone abalones abampere abamperes abamps Abandon Abandoned abandonedly
 Abandoning Abandonment Abandons abas abase abased abasement abases abash abashed abashedly abashes abashing abashment abasing Abate Abated abatement Abates Abating
@@ -5843,13 +5872,15 @@ if (typeof module !== 'undefined') module.exports = Overlap;
 const $ = id => document.getElementById(id);
 const now = new Date();
 const today = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
-const dayName = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const dateOf = n => new Date(Math.floor(n / 10000), Math.floor(n / 100) % 100 - 1, n % 100);
+const dayName = (n, month = 'short') => dateOf(n).toLocaleDateString('en-GB', { day: 'numeric', month });
 const MODES = [['daily', 'Daily'], ['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']];
 const KEY = 'overlap-v1';
 const fresh = mode => (mode === 'daily' ? today : 1 + Math.floor(Math.random() * 2e9));
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 let S = { over: { mode: 'daily', slots: {} } };
+// S.user: signed-in demo account. S.log: dailies finished on the day. S.tut: tutorial seen.
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
 const touch = matchMedia('(pointer:coarse)').matches;
@@ -5877,17 +5908,19 @@ const best = (w = lastWord()) => Overlap.route(W.by, Overlap.tail(w), Overlap.he
 const moves = () => O.words.length + O.hints;  // every hint costs a move
 
 const openOver = (again, seed) => {
-  const st = S.over, m = st.mode;
+  const st = S.over; if (st.mode === 'past' && !(S.user && isPast(st.day))) st.mode = 'daily';
+  const m = st.mode, slot = m === 'past' ? 'p' + st.day : m;
   document.querySelectorAll('#o-modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
-  O = st.slots[m];
-  if (!O || again || (m === 'daily' && O.seed !== today) || O.gave) O = st.slots[m] = { seed: seed || fresh(m), words: [], hints: 0, done: false };
-  Q = Overlap.make(Overlap.rng(O.seed), W.by, W.ends, { daily: [3], easy: [2], medium: [3], hard: [4] }[m]);
+  O = st.slots[slot];
+  if (!O || again || (m === 'daily' && O.seed !== today) || O.gave) O = st.slots[slot] = { seed: m === 'past' ? st.day : seed || fresh(m), words: [], hints: 0, done: false };
+  Q = Overlap.make(Overlap.rng(O.seed), W.by, W.ends, { daily: [3], past: [3], easy: [2], medium: [3], hard: [4] }[m]);
+  Q.day = O.seed;
   while (!O.done && !O.over && O.words.length && !best()) O.words.pop();   // older saves could be stuck
   prefill(); drawOver();
   sayO(O.done ? wonO() : O.over ? why() : start());
   gameOver();
 };
-const start = () => `Get from ${up(Q.start)} to ${up(Q.goal)}. Start with a word beginning ${up(Overlap.tail(lastWord()))}.`;
+const start = () => `${S.over.mode === 'past' ? `Daily from ${dayName(Q.day, 'long')}. ` : ''}Get from ${up(Q.start)} to ${up(Q.goal)}. Start with a word beginning ${up(Overlap.tail(lastWord()))}.`;
 const ended = () => O.done || O.over;
 const prefill = () => { $('o-word').value = ended() ? '' : Overlap.tail(lastWord()); };
 const drawOver = () => {
@@ -5901,27 +5934,32 @@ const drawOver = () => {
   $('o-used').textContent = moves(); $('o-moves').textContent = moves() === 1 ? 'move' : 'moves'; $('o-par').textContent = Q.par; $('o-hints').textContent = O.hints; $('o-hword').textContent = O.hints === 1 ? 'hint' : 'hints';
   $('o-form').hidden = $('o-hint').hidden = !!ended();
   $('o-hint').textContent = O.tip?.at === lastWord() ? 'Show the word (free)' : 'Hint (+1 move)';
-  $('o-copy').hidden = !done; $('o-new').hidden = S.over.mode === 'daily';
+  $('o-copy').hidden = $('o-res').hidden = !done; $('o-new').hidden = isDay(); $('o-past').hidden = !isDay();
+  $('o-acct').lastElementChild.textContent = S.user ? S.user.name : 'Sign in'; $('o-acct').setAttribute('aria-label', S.user ? `Account: ${S.user.name}` : 'Sign in');
   const box = $('chain').parentElement; box.scrollTop = box.scrollHeight;   // keep the row being typed in view
 };
+const isDay = () => S.over.mode === 'daily' || S.over.mode === 'past';
 const versus = () => { const d = moves() - Q.par; return d < 0 ? `${-d} under par` : d ? `${d} over par` : 'par'; };
-const parRoute = () => [Q.start, ...Overlap.route(W.by, Overlap.tail(Q.start), Overlap.head(Q.goal), new Set([Q.start, Q.goal])), Q.goal].join(', ');
+const parRoute = () => [Q.start, ...Overlap.route(W.by, Overlap.tail(Q.start), Overlap.head(Q.goal), new Set([Q.start, Q.goal])), Q.goal];
 const tally = () => (O.hints ? `${plural(O.words.length, 'word')} + ${plural(O.hints, 'hint')}` : 'No hints');
-const wonO = () => `Done in ${plural(moves(), 'move')}: ${versus()}.${O.words.length > Q.par ? ` One par route: ${parRoute()}.` : ''}`;
+const wonO = () => `Done in ${plural(moves(), 'move')}: ${versus()}.`;
+// Only the top open screen can be used; everything under it is inert
+const shown = () => [...document.querySelectorAll('.win')].filter(d => !d.hidden), top = () => shown().pop();
+const layers = () => { const t = top(); $('overlap').inert = !!t; document.querySelectorAll('.win').forEach(d => (d.inert = d !== t)); };
+const show = (id, focus) => { const d = $(id); if (d.hidden) d.back = document.activeElement; d.hidden = false; layers(); (focus || d.querySelector('button')).focus({ preventScroll: true }); };
+const hide = id => { const d = $(id); if (d.hidden) return; d.hidden = true; layers(); if (d.back?.isConnected) d.back.focus({ preventScroll: true }); };
 const why = () => {
   const w = lastWord(), e = Overlap.tail(w), used = [Q.start, Q.goal, ...O.words];
   return (W.by.get(e) || []).some(x => !used.includes(x)) ? `${up(w)} is a dead end. No chain of common words gets from ${up(e)} to ${up(Q.goal)}.` : `${up(w)} is a dead end. There are no common words left that start with ${up(e)}.`;
 };
 // Shows the game over screen if this puzzle has hit a dead end, and hides it if not
 const gameOver = () => {
-  const was = !$('lost').hidden;
-  $('lost').hidden = !O.over;
-  if (!O.over) { if (was) $('overlap').inert = false; return; }
-  $('overlap').inert = true;
+  $('lost').hidden = !O.over; layers();
+  if (!O.over) return;
   const w = lastWord();
   $('l-word').innerHTML = row(w, i => (i >= w.length - 2 ? 'x' : ''));
   $('l-why').textContent = why(); $('l-count').textContent = `You made ${plural(moves(), 'move')}. Goal: ${up(Q.goal)}.`;
-  $('l-new').hidden = S.over.mode === 'daily'; $('l-restart').focus({ preventScroll: true });
+  $('l-new').hidden = isDay(); $('l-past').hidden = !isDay(); if (top() === $('lost')) $('l-restart').focus({ preventScroll: true });
 };
 // Same puzzle from the top, with moves and hints back to zero
 const restart = () => {
@@ -5949,7 +5987,7 @@ $('o-form').onsubmit = e => {
   if (w === Q.start || w === Q.goal || O.words.includes(w)) return sayO(`${up(w)} is already in this puzzle.`);
   if (!W.all.has(w)) return sayO(`${up(w)} isn't in the word list.`);
   O.words.push(w);
-  if (Overlap.tail(w) === Overlap.head(Q.goal)) O.done = true;
+  if (Overlap.tail(w) === Overlap.head(Q.goal)) { O.done = true; if (S.over.mode === 'daily') log(); }
   else if (!best()) O.over = true;
   prefill(); drawOver();
   sayO(O.done ? wonO() : O.over ? why() : `Next: a word starting with ${up(Overlap.tail(w))}.`);
@@ -5963,9 +6001,10 @@ $('o-hint').onclick = () => {
 };
 $('o-new').onclick = () => { if (W) { openOver(true); save(); } };
 // What gets shared: the score only, never a word. Practice puzzles carry a link to the same puzzle.
+// The link sits between lines of text: Apple Messages splits off a link that starts or ends a message.
 const result = () => {
-  const m = S.over.mode, web = location.protocol === 'https:' ? '\n' + location.origin + location.pathname + (m === 'daily' ? '' : `#${m}-${O.seed}`) : '';
-  return `Overlap ${m}${m === 'daily' ? ', ' + dayName : ''}\n${'🟨'.repeat(Math.min(O.words.length, 12))}${'💡'.repeat(Math.min(O.hints, 12))} ${plural(moves(), 'move')} (${versus()})\n${tally()}${web}`;
+  const m = S.over.mode, web = location.protocol === 'https:' ? '\n' + location.origin + location.pathname + (m === 'daily' ? '' : `#${m === 'past' ? 'daily' : m}-${O.seed}`) : '';
+  return `Overlap ${isDay() ? 'daily, ' + dayName(O.seed) : m}\n${'🟨'.repeat(Math.min(O.words.length, 12))}${'💡'.repeat(Math.min(O.hints, 12))} ${plural(moves(), 'move')} (${versus()})${web}\n${tally()}`;
 };
 $('o-copy').onclick = e => share(e.target, result(), $('o-say'));
 
@@ -6005,25 +6044,145 @@ const fireworks = () => {
   };
   frame = requestAnimationFrame(draw);
 };
-const closeWin = () => { cancelAnimationFrame(frame); clearTimeout(reveal); $('win').hidden = true; $('overlap').inert = false; };
-const celebrate = () => {
+const closeWin = () => { cancelAnimationFrame(frame); clearTimeout(reveal); $('win').hidden = true; layers(); };
+const celebrate = quiet => {
   const n = moves(), d = n - Q.par, daily = S.over.mode === 'daily', left = Math.ceil((new Date().setHours(24, 0, 0, 0) - Date.now()) / 60000);
   $('w-count').textContent = n; $('w-unit').textContent = n === 1 ? 'move' : 'moves';
   $('w-par').textContent = d < 0 ? `You beat par by ${-d}.` : d ? `Par was ${Q.par}.` : 'You matched par.';
-  $('w-text').textContent = result(); $('w-share').textContent = 'Share result'; $('w-new').hidden = daily;
+  $('w-text').textContent = result(); $('w-share').textContent = 'Share result'; $('w-new').hidden = isDay(); $('w-past').hidden = !isDay();
+  $('w-tot').hidden = !S.user; $('w-join').hidden = !!S.user; if (S.user) totals($('w-tot'));
+  $('w-best').hidden = true; $('w-route').hidden = false;
   $('w-next').hidden = !daily; $('w-next').textContent = `Next daily in ${left >= 60 ? Math.floor(left / 60) + ' h ' : ''}${left % 60} min`;
   // The fireworks get the whole screen first, then the card. A tap skips ahead.
   const card = document.querySelector('.card'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const open = () => { clearTimeout(reveal); if (!card.hidden) return; card.hidden = false; $('w-share').focus({ preventScroll: true }); };
-  card.hidden = true; $('win').hidden = false; $('overlap').inert = true; $('win').onclick = open; fireworks();
-  if (calm) open(); else reveal = setTimeout(open, 2300);
+  card.hidden = true; $('win').hidden = false; layers(); $('win').onclick = open; if (!quiet) fireworks();
+  if (calm || quiet) open(); else reveal = setTimeout(open, 2300);
 };
 $('l-restart').onclick = restart;
 $('l-new').onclick = () => { openOver(true); save(); };
 $('w-share').onclick = e => share(e.target, result(), $('w-text'));
 $('w-close').onclick = closeWin;
 $('w-new').onclick = () => { closeWin(); openOver(true); save(); };
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('win').hidden) closeWin(); });
+$('o-res').onclick = () => celebrate(true);
+// The route is only ever drawn on this card. result() never sees it.
+$('w-route').onclick = () => {
+  const way = parRoute(), mark = (w, i) => (i ? `<mark>${up(w.slice(0, 2))}</mark>` : up(w.slice(0, 2))) + up(w.slice(2, -2)) + (i < way.length - 1 ? `<mark>${up(w.slice(-2))}</mark>` : up(w.slice(-2)));
+  $('w-best').innerHTML = `<small>One way to do it in ${Q.par}</small>${way.map(mark).join(' &gt; ')}`;
+  $('w-best').hidden = false; $('w-route').hidden = true; $('w-share').focus({ preventScroll: true });
+};
+addEventListener('keydown', e => {
+  const t = e.key === 'Escape' && top(); if (!t || t.id === 'lost') return;
+  t.id === 'win' ? closeWin() : t.id === 'tut' ? endTut() : hide(t.id);
+});
+document.querySelectorAll('[data-close]').forEach(b => (b.onclick = () => hide(b.closest('.win').id)));
+
+/* Streaks and stats, from dailies finished on the day */
+const dayNo = n => Date.UTC(Math.floor(n / 10000), Math.floor(n / 100) % 100 - 1, n % 100) / 864e5;
+const log = () => { (S.log = S.log || {})[O.seed] = { n: moves(), par: Q.par }; };
+const stats = () => {
+  const L = S.log || {}, days = Object.keys(L).map(k => dayNo(+k)).sort((a, b) => a - b);
+  let run = 0, top = 0, prev = NaN;
+  for (const d of days) { run = d === prev + 1 ? run + 1 : 1; top = Math.max(top, run); prev = d; }
+  const played = days.length, hit = Object.values(L).filter(g => g.n <= g.par).length;
+  return { now: prev >= dayNo(today) - 1 ? run : 0, top, played, hit: played ? Math.round(hit / played * 100) : 0 };
+};
+const totals = box => { const s = stats(); box.innerHTML = [[s.now, 'day streak'], [s.top, 'best streak'], [s.played, 'played'], [s.hit + '%', 'hit par']].map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join(''); };
+
+/* PLACEHOLDER ACCOUNTS. Nothing here is sent anywhere and passwords are never read or kept.
+   To go live, replace the bodies of these four functions with calls to a real sign-in service. */
+const account = {
+  signUp: async ({ name }) => { S.user = { name: S.name = name }; },
+  signIn: async () => { S.user = { name: S.name || 'Player' }; },
+  reset: async () => {},
+  signOut: async () => { S.user = null; },
+};
+let view = 'up', then = null;
+const VIEWS = {
+  up: { t: 'Sign up', go: 'Create account', why: 'Keep your streak and play past dailies.', alt: 'Already have an account? <button class="link" data-auth="in">Sign in</button>' },
+  in: { t: 'Sign in', go: 'Sign in', why: 'Welcome back.', alt: '<button class="link" data-auth="forgot">Forgot password?</button><br>New here? <button class="link" data-auth="up">Sign up</button>' },
+  forgot: { t: 'Forgot password', go: 'Send reset link', why: "Enter your email and we'll send you a link to set a new one.", alt: '<button class="link" data-auth="in">Back to sign in</button>' },
+};
+let wall = '';
+const auth = v => {
+  const o = VIEWS[view = v]; $('s-title').textContent = o.t; $('s-why').textContent = v !== 'forgot' && wall || o.why; $('s-go').textContent = o.go; $('s-go').hidden = false; $('s-alt').innerHTML = o.alt;
+  $('s-namel').hidden = v !== 'up'; $('s-passl').hidden = v === 'forgot'; $('s-pass').value = '';
+  $('s-note').textContent = v === 'forgot' ? "Preview: accounts aren't live yet, so no email will be sent." : "Preview: accounts aren't live yet. This opens a demo on this device only, so don't use a real password.";
+  show('auth', v === 'up' ? $('s-name') : $('s-mail'));
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-auth]'); if (!b) return; if ($('auth').hidden) { then = null; wall = ''; } auth(b.dataset.auth); });
+$('s-form').onsubmit = async e => {
+  e.preventDefault();
+  const bad = (t, f) => { $('s-note').textContent = t; f.focus(); }, name = $('s-name').value.trim(), mail = $('s-mail');
+  if (view === 'up' && !name) return bad('Add a name first.', $('s-name'));
+  if (!mail.value.trim() || !mail.checkValidity()) return bad('Enter an email address, like name@example.com.', mail);
+  if (view === 'forgot') { await account.reset(); $('s-go').hidden = true; return void ($('s-note').textContent = "This is where we'd say a reset link is on its way. Accounts aren't live yet, so nothing was sent."); }
+  if ($('s-pass').value.length < (view === 'up' ? 8 : 1)) return bad(view === 'up' ? 'Use at least 8 characters. Any made-up text will do for now.' : 'Enter a password. Any made-up text will do for now.', $('s-pass'));
+  await (view === 'up' ? account.signUp({ name }) : account.signIn());
+  $('s-form').reset(); save(); hide('auth'); drawOver();
+  if (!$('win').hidden) { totals($('w-tot')); $('w-tot').hidden = false; $('w-join').hidden = true; }
+  const go = then; then = null; go ? go() : $('win').hidden && $('past').hidden && $('tut').hidden && openAcct();
+  if (!$('past').hidden) calendar();
+};
+const openAcct = () => { $('a-title').textContent = `Hi, ${S.user.name}`; totals($('a-tot')); show('acct'); };
+$('o-acct').onclick = () => { if (S.user) return openAcct(); then = null; wall = ''; auth('in'); };
+$('a-out').onclick = async () => { await account.signOut(); hide('acct'); openOver(); save(); };
+$('a-tut').onclick = () => { hide('acct'); tutorial(); };
+$('a-past').onclick = () => { hide('acct'); openPast(); };
+
+/* Past dailies. Anyone can look; playing one needs an account. */
+const FIRST = 20261201, isPast = n => n >= FIRST && n < today && +dateOf(n) && dateOf(n).getDate() === n % 100;
+let month = 0;                                 // year * 12 + month on show
+const monthOf = n => Math.floor(n / 10000) * 12 + Math.floor(n / 100) % 100 - 1;
+const calendar = () => {
+  const y = Math.floor(month / 12), m = month % 12, one = new Date(y, m, 1), len = new Date(y, m + 1, 0).getDate();
+  $('p-month').textContent = one.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  $('p-back').disabled = month <= monthOf(FIRST); $('p-fwd').disabled = month >= monthOf(today);
+  let h = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<span aria-hidden="true">${d}</span>`).join('') + '<span></span>'.repeat((one.getDay() + 6) % 7);
+  for (let d = 1; d <= len; d++) {
+    const n = y * 10000 + (m + 1) * 100 + d, got = S.log?.[n] || S.over.slots['p' + n]?.done;
+    h += `<button data-d="${n}" class="${got ? 'got ' : ''}${n === today ? 'now' : ''}" aria-label="${dayName(n, 'long')}${n === today ? ', today' : ''}${got ? ', finished' : ''}"${isPast(n) || n === today ? '' : ' disabled'}>${d}</button>`;
+  }
+  $('p-cal').innerHTML = h;
+  $('p-note').textContent = S.user ? "Yellow days are finished. Past dailies don't change your streak." : 'Pick a day. You need to be signed in to play past dailies.';
+};
+const openPast = () => { month = monthOf(S.over.mode === 'past' ? S.over.day : today); calendar(); show('past'); };
+const playDay = n => {
+  if (n !== today && !S.user) { wall = `You need an account to play the daily from ${dayName(n, 'long')}.`; then = () => playDay(n); return auth('up'); }
+  S.over.mode = n === today ? 'daily' : 'past'; S.over.day = n;
+  closeWin(); $('past').hidden = true; layers(); openOver(); save();
+};
+$('p-back').onclick = () => { month--; calendar(); }; $('p-fwd').onclick = () => { month++; calendar(); };
+$('p-cal').onclick = e => { const d = e.target.dataset.d; if (d) playDay(+d); };
+$('o-past').onclick = $('w-past').onclick = $('l-past').onclick = openPast;
+
+/* Tutorial: a two-word practice puzzle, separate from the real game */
+const STEPS = [
+  { h: 'Join the words', t: 'Get from PLANET to ONION. Each new word starts with the last two letters of the one before.', n: 0, b: [['Try it']] },
+  { h: 'Your first word', t: 'PLANET ends in ET. Which word starts with ET?', n: 0, b: [['tiger'], ['ethic', 1]] },
+  { h: 'Nice! One more', t: 'ETHIC ends in IC. Which word starts with IC?', n: 1, b: [['icon', 1], ['chair']] },
+  { h: 'You did it!', t: 'ICON ends in ON, and ONION starts with ON. That joins them up.', n: 2, b: [['Next']] },
+  { h: 'Ready to play', t: "In the real game you type your own words, and fewer is better. Watch out for endings like NG: if no word can follow, it's game over.", n: 2, b: [['Play']] },
+];
+let step = 0;
+const drawTut = () => {
+  const s = STEPS[step], words = ['planet', 'ethic', 'icon'].slice(0, s.n + 1), won = s.n === 2;
+  $('t-dots').innerHTML = STEPS.map((_, i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('');
+  $('t-rib').innerHTML = words.map((w, n) => row(w, i => ((n && i < 2) || ((step || n) && i >= w.length - 2) ? 's' : ''))).join('') + (won ? '' : row('  ', 'd s')) + row('onion', i => (won ? (i < 2 ? 's' : '') : i < 2 ? 'd s' : 'd'));
+  if (s.n && step < 4) $('t-rib').children[s.n].classList.add('new');
+  $('t-title').textContent = s.h; $('t-text').textContent = s.t;
+  $('t-acts').innerHTML = s.b.map(([w], i) => `<button data-i="${i}" class="${s.b.length === 1 ? 'main' : ''}">${s.b.length === 1 ? w : up(w)}</button>`).join('');
+  $('t-skip').hidden = step === 4;
+};
+const tutorial = () => { step = 0; drawTut(); show('tut', $('t-acts').firstChild); };
+const endTut = () => { S.tut = 1; save(); hide('tut'); };
+$('t-acts').onclick = e => {
+  const i = e.target.dataset.i; if (!i) return; const s = STEPS[step], [w, right] = s.b[i];
+  if (s.b.length > 1 && !right) { $('t-text').textContent = `Not quite: ${up(w)} starts with ${up(w.slice(0, 2))}. Look for the word that starts with ${step === 1 ? 'ET' : 'IC'}.`; return; }
+  if (step === 4) return endTut();
+  step++; drawTut(); $('t-acts').firstChild.focus({ preventScroll: true });
+};
+$('t-skip').onclick = endTut; $('h-tut').onclick = tutorial;
 
 /* Words are stored as one list. A capital first letter marks a common word. */
 const loadWords = () => {
@@ -6046,7 +6205,7 @@ const key = c => `<button type="button" data-k="${c}">${c}</button>`;
 $('keys').innerHTML = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div>${i === 2 ? '<button type="button" class="wide" data-k="enter">Add</button>' : ''}${[...r].map(key).join('')}${i === 2 ? '<button type="button" class="wide" data-k="back" aria-label="Delete letter"><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M9 2h14v16H9L2 10zM13 7l6 6M19 7l-6 6"/></svg></button>' : ''}</div>`).join('');
 $('keys').onclick = e => { const b = e.target.closest('button'); if (b) press(b.dataset.k); };
 document.onkeydown = e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input') || (e.target.closest('button') && /^(Enter| )$/.test(e.key))) return;
+  if (top() || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input') || (e.target.closest('button') && /^(Enter| )$/.test(e.key))) return;
   const k = e.key === 'Enter' ? 'enter' : e.key === 'Backspace' ? 'back' : /^[a-z]$/i.test(e.key) ? e.key.toLowerCase() : '';
   if (k) { e.preventDefault(); press(k); }
 };
@@ -6059,17 +6218,21 @@ document.addEventListener('visibilitychange', () => {
 
 let old = null; try { old = JSON.parse(localStorage.getItem(KEY)); } catch {}
 if (old?.over?.slots) S = old;
+// A daily finished today before stats existed still counts
+{ const d = S.over.slots.daily; if (d?.done && d.seed === today && !S.log?.[today]) (S.log = S.log || {})[today] = { n: d.words.length + d.hints, par: 3 }; }
 segments($('o-modes'), S.over, () => openOver());
 loadWords();
 // A shared link such as #hard-123 opens that same puzzle
 const fromLink = () => {
-  const l = location.hash.match(/^#(easy|medium|hard)-(\d{1,10})$/); if (!l) return false;
+  const l = location.hash.match(/^#(easy|medium|hard|daily)-(\d{1,10})$/); if (!l) return false;
+  try { history.replaceState(null, '', location.pathname); } catch {}
+  if (l[1] === 'daily') { closeWin(); S.over.mode = 'daily'; openOver(); save(); if (+l[2] === today || isPast(+l[2])) playDay(+l[2]); return true; }
   S.over.mode = l[1]; const seed = +l[2], had = S.over.slots[l[1]];
   closeWin(); openOver(!had || had.seed !== seed, seed); save();
-  try { history.replaceState(null, '', location.pathname); } catch {}
   return true;
 };
 if (!fromLink()) openOver();
+if (!old && !S.tut) tutorial();
 addEventListener('hashchange', fromLink);
 addEventListener('resize', () => drawOver());
 }
