@@ -100,10 +100,17 @@ button.main{background:var(--ink);color:var(--on)}
 @media(max-height:700px){.card .count{font-size:54px}.card{gap:9px}}
 @media(max-height:500px){.card .count{font-size:44px}#tut .card{width:min(100%,680px);padding-top:14px;grid-template-columns:2fr 3fr;align-items:center;gap:6px 14px}#tut .rib{grid-row:1/6;height:100%}#tut .rib i{font-size:16px}#tut h2{padding-right:70px;min-height:40px;display:grid;place-content:center}#tut .card .keys button{min-height:36px}#tut .dots{display:none}#s-form{grid-template-columns:1fr 1fr;gap:8px 12px}#s-form>p,#s-form>.main{grid-column:1/-1}.card input{min-height:42px}.card label{gap:2px}#tut .txt{min-height:42px;font-size:15px}.cal button{min-height:32px}.cal{gap:3px}}
 .src{padding-block:18px max(18px,env(safe-area-inset-bottom));font-size:14px}.src a{color:inherit}
+/* Top bar. Tall phones get two rows: name and account, then help and past dailies */
+.logo,#o-rules,#o-past{display:none}.logo{font:400 30px/1 "Titan One","Arial Rounded MT Bold",sans-serif;align-self:center}
+@media(pointer:coarse) and (max-width:620px) and (min-height:621px){.play h1,.play #o-help{display:none}.logo,#o-rules{display:block}.logo{flex:1 0 calc(100% - 180px)}.bar{flex-wrap:wrap}.bar #o-in,.bar #o-up,.bar #o-acct{order:1;flex:0 0 auto;padding-inline:12px}.logo{flex:1 1 0}.bar::after{content:"";order:2;flex-basis:100%}#o-guide,#o-arch,#o-rules{order:3}}
+@media(max-width:620px) and (max-height:620px){.bar{gap:4px}.bar button{font-size:13px;padding-inline:3px}}
+@media(max-width:350px) and (min-height:621px){.bar{gap:4px}.bar button{font-size:13px;padding-inline:4px}}
+@media(max-width:365px) and (max-height:620px){#o-arch{display:none}#o-past{display:block}.play .acts{gap:4px}.play .acts button{font-size:13px;padding-inline:0}}
+@media(pointer:coarse) and (min-width:621px) and (max-width:760px) and (max-height:500px){.bar{gap:3px}.bar button{font-size:12.5px;padding-inline:2px}}
 </style>
 <main id="overlap">
 <div class="wrap play">
-  <nav class="bar" aria-label="Help and account"><button id="o-guide">Visual how to play</button><button id="o-in" data-auth="in">Sign in</button><button id="o-up" class="main" data-auth="up">Sign up</button><button id="o-acct" hidden></button></nav>
+  <nav class="bar" aria-label="Help and account"><span class="logo" aria-hidden="true">Overlap</span><button id="o-guide">Visual how to play</button><button id="o-arch">Past dailies</button><button id="o-rules">Rules</button><button id="o-in" data-auth="in">Sign in</button><button id="o-up" class="main" data-auth="up">Sign up</button><button id="o-acct" hidden></button></nav>
   <header><h1>Overlap</h1><button id="o-help">How to play</button><p>Bridge the two words. Each word must start with the last two letters of the one before. Reach the goal in as few words as you can.</p><div class="seg" id="o-modes" role="group" aria-label="Puzzle"></div></header>
   <div class="slab path"><div><small>Your chain</small><div class="rib" id="chain"></div></div><div><small id="o-need"></small><div class="rib" id="goal"></div></div></div>
   <div class="side">
@@ -5950,7 +5957,7 @@ const drawOver = () => {
   $('o-used').textContent = moves(); $('o-moves').textContent = moves() === 1 ? 'move' : 'moves'; $('o-par').textContent = Q.par; $('o-hints').textContent = O.hints; $('o-hword').textContent = O.hints === 1 ? 'hint' : 'hints';
   $('o-form').hidden = $('o-hint').hidden = !!ended();
   $('o-hint').textContent = O.tip?.at === lastWord() ? 'Show the word (free)' : 'Hint (+1 move)';
-  $('o-copy').hidden = $('o-res').hidden = !done; $('o-new').hidden = isDay(); $('o-past').hidden = !isDay();
+  $('o-copy').hidden = $('o-res').hidden = !done; $('o-new').hidden = isDay(); 
   $('o-in').hidden = $('o-up').hidden = !!S.user; $('o-acct').hidden = !S.user; if (S.user) { $('o-acct').textContent = S.user.name; $('o-acct').setAttribute('aria-label', `Account: ${S.user.name}`); }
   const box = $('chain').parentElement; box.scrollTop = box.scrollHeight;   // keep the row being typed in view
 };
@@ -6170,7 +6177,7 @@ const playDay = n => {
 };
 $('p-back').onclick = () => { month--; calendar(); }; $('p-fwd').onclick = () => { month++; calendar(); };
 $('p-cal').onclick = e => { const d = e.target.dataset.d; if (d) playDay(+d); };
-$('o-past').onclick = $('w-past').onclick = $('l-past').onclick = openPast;
+$('o-arch').onclick = $('o-past').onclick = $('w-past').onclick = $('l-past').onclick = openPast;
 
 /* Tutorial: a two-word practice puzzle, typed like the real game but kept apart from it.
    The word to type is ghosted on the board, and the next letter is highlighted. */
@@ -6248,7 +6255,7 @@ document.onkeydown = e => {
   if (k) { e.preventDefault(); tut ? keyTut(k) : press(k); }
 };
 if (touch) { $('o-help').textContent = 'Rules'; }
-$('o-help').onclick = () => $('how').scrollIntoView({ behavior: 'smooth' });
+$('o-rules').onclick = $('o-help').onclick = () => $('how').scrollIntoView({ behavior: 'smooth' });
 // Left open overnight, the page picks up the new daily when it is next looked at
 document.addEventListener('visibilitychange', () => {
   const d = new Date(); if (!document.hidden && d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate() !== today) location.reload();
