@@ -71,31 +71,40 @@ button.main{background:var(--ink);color:var(--on)}
 @keyframes fade{from{opacity:0}}@keyframes pop{from{transform:scale(.7);opacity:0}}
 .lost .card{box-shadow:0 8px 0 #ff5c8a}.lost .rib{justify-content:center}.lost .row i{font-size:clamp(14px,5vw,24px);width:1.55em;flex:0 1 1.55em;box-shadow:inset 0 0 0 2px #1c122030}.lost .row i.x{background:#ff5c8a;box-shadow:none}.lost .long i{font-size:clamp(11px,3.4vw,16px)}
 @media(max-height:500px){.card{width:min(100%,560px);padding:14px 18px;gap:8px}.card h2{font-size:24px}.card .count{font-size:44px;display:inline}.card pre{padding:6px 10px;font-size:13px;line-height:1.35}.card .acts .main{flex:1 1 130px!important;min-height:44px;font-size:16px}}
-#o-acct{position:absolute;right:0;top:0;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#o-acct svg{display:none}.play>header{position:relative}
+.bar{grid-area:bar;display:flex;justify-content:flex-end;gap:8px}#o-acct{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:621px){.play{grid-template-areas:"bar bar" "board head" "board side";grid-template-rows:auto auto 1fr}}
 .link{border:0;background:none!important;min-height:0;padding:4px 2px;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .how .link{justify-self:start;font-weight:800;padding-block:8px}
-.card .x{position:absolute;right:12px;top:12px;min-height:44px;padding:4px 10px;border:0;font-size:15px}
+.card button{color:#1c1220;border-color:#1c1220}.card .x{position:absolute;right:12px;top:12px;min-height:44px;min-width:44px;display:grid;place-items:center;padding:4px 14px;border:0;font-size:15px}.card .x,.card .x:hover{background:#1c1220!important;color:#fff}.card .x[data-close]{padding:0;border-radius:50%}
 .card small,.soft{font-size:14px;line-height:1.45}.soft{color:#5b4f5e}
-.card .link{color:inherit}.x svg{display:block}.x[data-close]~h2{padding-inline:36px}.soft,.card p{text-wrap:balance}.tot{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tot div{background:#1c12200f;border-radius:12px;padding:8px 2px;font-size:13px;line-height:1.25}.tot b{display:block;font:400 24px/1.15 "Titan One",sans-serif}
+.card .link{color:inherit}.x svg{display:block}.x[data-close]~h2{padding-inline:46px}.soft,.card p{text-wrap:balance}.tot{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tot div{background:#1c12200f;border-radius:12px;padding:8px 2px;font-size:13px;line-height:1.25}.tot b{display:block;font:400 24px/1.15 "Titan One",sans-serif}
 .best{background:#1c12200f;border-radius:12px;padding:10px 12px;font-weight:800;overflow-wrap:anywhere}.best small{display:block;font-weight:400}.best mark{background:var(--share);color:inherit;border-radius:4px;padding:0 1px}
 .card form{display:grid;gap:10px;text-align:left}.card label{display:grid;gap:4px;font-weight:700;font-size:15px}.card input{font:700 17px "Nunito Sans",sans-serif;min-height:48px;width:100%;border:2px solid #1c1220;border-radius:12px;padding:6px 12px;background:#fff;color:#1c1220}
 .card form .main{background:#1c1220;color:#fff;min-height:52px;font-size:18px}.note{background:#ffe14d59;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.4;text-align:left}
 .card .stack{display:grid;gap:8px}.card .stack button{color:#1c1220;border-color:#1c1220}
 .mon{display:flex;align-items:center;justify-content:space-between}.mon button{color:#1c1220;border-color:#1c1220;width:44px;padding:0}.mon b{font:400 19px "Titan One",sans-serif}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal span{font-size:13px;font-weight:700}.cal button{padding:0;min-height:42px;border-width:2px;border-color:#1c122040;color:#1c1220;border-radius:10px}.cal .got{background:var(--share)!important;border-color:transparent}.cal .now{border-color:#1c1220}.cal button:disabled{border-color:transparent;opacity:.4}
-#tut .card{padding-top:56px}#tut .rib{background:#1c1220;border-radius:16px;padding:12px;min-height:186px;align-content:start}#tut .rib i{font-size:20px;flex:0 1 1.7em}#tut .rib .new{animation:pop .4s}#tut .txt{min-height:78px;display:grid;align-content:center;font-size:17px;line-height:1.45}
-#tut .acts button{flex:1 1 110px;min-height:50px;font-size:17px}#tut .dots{position:absolute;left:20px;top:28px;display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:9px;background:#1c122033}.dots .on{background:#1c1220}
-@media(pointer:coarse) and (max-width:620px){#o-acct{position:static;max-width:96px}#o-acct,#o-help{padding-inline:10px;font-size:15px}}
-@media(pointer:coarse) and (min-width:621px) and (max-height:500px){#o-acct{position:static;order:4;min-height:36px;width:36px;flex:none;padding:0}#o-acct svg{display:block;margin:auto}#o-acct span{display:none}}
+#tut .card{padding-top:64px;gap:10px}#tut .rib{background:#1c1220;border-radius:16px;padding:12px;align-content:start}#tut .rib i{font-size:20px;flex:0 1 1.7em}#tut .rib .new{animation:pop .4s}#tut .txt{min-height:52px;font-size:17px;line-height:1.45}#tut .txt mark{background:var(--share);color:inherit;border-radius:5px;padding:1px 5px;font-weight:800}
+#tut .rib .g{background:#ffe14d2e;box-shadow:inset 0 0 0 2px #ffe14d80;color:#ffe14db8}#tut .rib .nx{box-shadow:inset 0 0 0 3px #ffe14d;color:#ffe14d;animation:nudge 1s infinite alternate}@keyframes nudge{to{background:#ffe14d70}}
+#tut .acts button{flex:1 1 110px;min-height:50px;font-size:17px}#tut .dots{position:absolute;left:20px;top:30px;display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:9px;background:#1c122033}.dots .on{background:#1c1220}
+#tut form{grid-template-columns:1fr auto;gap:8px}#tut form input{text-transform:uppercase;font-size:20px;font-weight:800}.card form .hot,.card .keys .hot,.card .keys .wide.hot{background:var(--share)!important;color:#1c1220!important;box-shadow:inset 0 0 0 3px #1c1220}
+.card .keys button{border:0;background:#1c12201a;min-height:44px}.card .keys .wide{background:#1c1220;color:#fff;border:0}
+@media(pointer:coarse){#tut form{display:none}}
+@media(pointer:coarse) and (max-width:620px){#tut .card{padding-inline:12px}#tut .keys,#tut .keys div{gap:4px}}
+@media(max-height:620px){#tut .rib{gap:4px;padding:8px 10px}#tut .rib i{font-size:17px}#tut .txt{font-size:16px;line-height:1.35}#tut .card{gap:8px;padding-top:60px;padding-bottom:12px}.card .keys button{min-height:40px}}
+@media(max-width:620px){.play{grid-template-areas:"bar" "head" "board" "side"}.bar button{flex:1 1 auto;padding:4px 8px;font-size:15px;min-height:42px;white-space:nowrap}.bar{gap:6px}}
+@media(pointer:coarse) and (max-width:620px) and (max-height:620px){.play h1,.play #o-help{display:none}.bar button{min-height:38px;font-size:14px}}
+@media(pointer:coarse) and (min-width:621px) and (max-height:500px){.play{grid-template-areas:"board bar" "board head" "board side"}.bar{gap:4px}.bar button{flex:1 1 auto;min-height:32px;padding:0 6px;font-size:13px;white-space:nowrap}}
 @media(max-width:360px){.card{padding-inline:14px}.card .acts button:not(.main){flex:1 1 auto;padding-inline:6px;font-size:14px}.card pre{font-size:14px;line-height:1.4}}
 @media(pointer:coarse) and (min-width:621px) and (max-width:760px) and (max-height:500px){.play h1{display:none}}
 @media(max-height:700px){.card .count{font-size:54px}.card{gap:9px}}
-@media(max-height:500px){.card .count{font-size:44px}#tut .card{padding-top:14px;grid-template-columns:1fr 1fr;align-items:center;gap:8px 16px}#tut .rib{grid-row:1/4;min-height:0;height:100%}#tut .rib i{font-size:16px}#tut h2{padding-right:50px}#tut .dots{display:none}#s-form{grid-template-columns:1fr 1fr;gap:8px 12px}#s-form>p,#s-form>.main,#s-passl{grid-column:1/-1}.card input{min-height:42px}.card label{gap:2px}#tut .txt{min-height:0;font-size:15px}.cal button{min-height:32px}.cal{gap:3px}}
+@media(max-height:500px){.card .count{font-size:44px}#tut .card{width:min(100%,680px);padding-top:14px;grid-template-columns:2fr 3fr;align-items:center;gap:6px 14px}#tut .rib{grid-row:1/6;height:100%}#tut .rib i{font-size:16px}#tut h2{padding-right:70px;min-height:40px;display:grid;place-content:center}#tut .card .keys button{min-height:36px}#tut .dots{display:none}#s-form{grid-template-columns:1fr 1fr;gap:8px 12px}#s-form>p,#s-form>.main{grid-column:1/-1}.card input{min-height:42px}.card label{gap:2px}#tut .txt{min-height:42px;font-size:15px}.cal button{min-height:32px}.cal{gap:3px}}
 .src{padding-block:18px max(18px,env(safe-area-inset-bottom));font-size:14px}.src a{color:inherit}
 </style>
 <main id="overlap">
 <div class="wrap play">
-  <header><h1>Overlap</h1><button id="o-help">How to play</button><button id="o-acct"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="6" r="4"/><path d="M2.5 18c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg><span></span></button><p>Bridge the two words. Each word must start with the last two letters of the one before. Reach the goal in as few words as you can.</p><div class="seg" id="o-modes" role="group" aria-label="Puzzle"></div></header>
+  <nav class="bar" aria-label="Help and account"><button id="o-guide">Visual how to play</button><button id="o-in" data-auth="in">Sign in</button><button id="o-up" class="main" data-auth="up">Sign up</button><button id="o-acct" hidden></button></nav>
+  <header><h1>Overlap</h1><button id="o-help">How to play</button><p>Bridge the two words. Each word must start with the last two letters of the one before. Reach the goal in as few words as you can.</p><div class="seg" id="o-modes" role="group" aria-label="Puzzle"></div></header>
   <div class="slab path"><div><small>Your chain</small><div class="rib" id="chain"></div></div><div><small id="o-need"></small><div class="rib" id="goal"></div></div></div>
   <div class="side">
     <form id="o-form"><input id="o-word" aria-label="Next word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24" enterkeyhint="go"><button class="main" id="o-add">Add</button></form>
@@ -106,7 +115,7 @@ button.main{background:var(--ink);color:var(--on)}
   </div>
 </div>
 <section class="how" id="how"><div class="wrap"><div class="slab"><div class="rib" id="o-demo" role="img" aria-label="Planet, ethic and icon joined by shared letters"></div></div>
-<div class="txt"><h2>How to play</h2><p>Planet ends in ET, so ethic can follow. Ethic ends in IC, so icon can follow. The yellow letters belong to both words.</p><p>You win when your last word ends in the two letters that start the goal. Words need at least four letters, and you can't repeat one.</p><p>Choose carefully, because a word stays once you add it. If no common words can get you from there to the goal, it's game over and you start the puzzle again. Nothing common starts with NG, so watch out for words ending in -ing.</p><p>Each hint adds one move to your score.</p><button class="link" id="h-tut">See the visual guide</button></div></div></section>
+<div class="txt"><h2>How to play</h2><p>Planet ends in ET, so ethic can follow. Ethic ends in IC, so icon can follow. The yellow letters belong to both words.</p><p>You win when your last word ends in the two letters that start the goal. Words need at least four letters, and you can't repeat one.</p><p>Choose carefully, because a word stays once you add it. If no common words can get you from there to the goal, it's game over and you start the puzzle again. Nothing common starts with NG, so watch out for words ending in -ing.</p><p>Each hint adds one move to your score.</p><button class="link" id="h-tut">Visual how to play</button></div></div></section>
 <div class="wrap src">Par is the shortest route using common words. Rarer words count too, so par can be beaten. Words from SCOWL.</div>
 </main>
 <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="w-title" hidden><canvas id="sky" aria-hidden="true"></canvas>
@@ -119,11 +128,11 @@ button.main{background:var(--ink);color:var(--on)}
 <div class="win" id="past" role="dialog" aria-modal="true" aria-labelledby="p-title" hidden><div class="card"><button class="x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="p-title">Past dailies</h2>
 <div class="mon"><button id="p-back" aria-label="Previous month">&lt;</button><b id="p-month" aria-live="polite"></b><button id="p-fwd" aria-label="Next month">&gt;</button></div><div class="cal" id="p-cal"></div><p class="soft" id="p-note"></p></div></div>
 <div class="win" id="acct" role="dialog" aria-modal="true" aria-labelledby="a-title" hidden><div class="card"><button class="x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="a-title"></h2><div class="tot" id="a-tot"></div><p class="soft">Streaks and stats count daily puzzles finished on the day.</p>
-<div class="stack"><button id="a-past">Past dailies</button><button id="a-tut">Replay the tutorial</button><button id="a-out">Sign out</button></div></div></div>
+<div class="stack"><button id="a-past">Past dailies</button><button id="a-tut">Visual how to play</button><button id="a-out">Sign out</button></div></div></div>
 <div class="win" id="auth" role="dialog" aria-modal="true" aria-labelledby="s-title" hidden><div class="card"><button class="x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="s-title"></h2><p id="s-why"></p>
 <form id="s-form" novalidate><label id="s-namel">Name<input id="s-name" maxlength="20" autocomplete="off"></label><label>Email<input id="s-mail" type="email" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label id="s-passl">Password<input id="s-pass" type="password" autocomplete="off"></label>
 <p class="note" id="s-note" role="status"></p><button class="main" id="s-go"></button></form><p id="s-alt"></p></div></div>
-<div class="win" id="tut" role="dialog" aria-modal="true" aria-labelledby="t-title" hidden><div class="card"><div class="dots" id="t-dots" aria-hidden="true"></div><button class="x" id="t-skip">Skip</button><div class="rib" id="t-rib"></div><h2 id="t-title"></h2><div class="txt" id="t-text" aria-live="polite"></div><div class="acts" id="t-acts"></div></div></div>
+<div class="win" id="tut" role="dialog" aria-modal="true" aria-labelledby="t-title" hidden><div class="card"><div class="dots" id="t-dots" aria-hidden="true"></div><button class="x" id="t-skip">Skip</button><div class="rib" id="t-rib"></div><h2 id="t-title"></h2><p class="txt" id="t-text" aria-live="polite"></p><form id="t-form"><input id="t-word" aria-label="Next word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24"><button class="main" id="t-add">Add</button></form><div class="keys" id="t-keys" role="group" aria-label="Keyboard"></div><div class="acts" id="t-acts"></div></div></div>
 
 <script id="words" type="text/plain">aalii Aardvark aardvarks aardwolf aardwolves abaca abacas abacist Aback Abacus Abacuses abaft abalone abalones abampere abamperes abamps Abandon Abandoned abandonedly
 Abandoning Abandonment Abandons abas abase abased abasement abases abash abashed abashedly abashes abashing abashment abasing Abate Abated abatement Abates Abating
@@ -5857,11 +5866,17 @@ const Overlap = (() => {
     }
     return null;
   };
-  const make = (r, by, ends, pars = [3, 4]) => {
+  // An easy pair has plenty of answers: 60+ words that finish it, and 1 in 8 openings one word away from winning
+  const gentle = (by, start, goal) => {
+    const g = head(goal), opens = by.get(tail(start)) || [], last = new Map(); let fin = 0;
+    for (const [h, ws] of by) { const n = ws.filter(w => tail(w) === g).length; if (n) last.set(h, n); fin += n; }
+    return fin >= 60 && opens.filter(w => last.has(tail(w))).length >= opens.length / 8;
+  };
+  const make = (r, by, ends, pars = [3, 4], easy = false) => {
     for (;;) {
       const start = ends[Math.floor(r() * ends.length)], goal = ends[Math.floor(r() * ends.length)];
       const way = route(by, tail(start), head(goal), new Set([start, goal]));
-      if (start !== goal && way && pars.includes(way.length)) return { start, goal, par: way.length };
+      if (start !== goal && way && pars.includes(way.length) && (!easy || gentle(by, start, goal))) return { start, goal, par: way.length };
     }
   };
   return { rng, head, tail, index, route, make };
@@ -5907,13 +5922,14 @@ const lastWord = () => (O.words.length ? O.words[O.words.length - 1] : Q.start);
 const best = (w = lastWord()) => Overlap.route(W.by, Overlap.tail(w), Overlap.head(Q.goal), new Set([Q.start, Q.goal, ...O.words, w]));
 const moves = () => O.words.length + O.hints;  // every hint costs a move
 
-const openOver = (again, seed) => {
+// v 2 is the gentler easy mode. Easy puzzles saved or shared before it keep their old words.
+const openOver = (again, seed, v = 2) => {
   const st = S.over; if (st.mode === 'past' && !(S.user && isPast(st.day))) st.mode = 'daily';
   const m = st.mode, slot = m === 'past' ? 'p' + st.day : m;
   document.querySelectorAll('#o-modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
   O = st.slots[slot];
-  if (!O || again || (m === 'daily' && O.seed !== today) || O.gave) O = st.slots[slot] = { seed: m === 'past' ? st.day : seed || fresh(m), words: [], hints: 0, done: false };
-  Q = Overlap.make(Overlap.rng(O.seed), W.by, W.ends, { daily: [3], past: [3], easy: [2], medium: [3], hard: [4] }[m]);
+  if (!O || again || (m === 'daily' && O.seed !== today) || O.gave) O = st.slots[slot] = { seed: m === 'past' ? st.day : seed || fresh(m), words: [], hints: 0, done: false, v };
+  Q = Overlap.make(Overlap.rng(O.seed), W.by, W.ends, { daily: [3], past: [3], easy: [2], medium: [3], hard: [4] }[m], m === 'easy' && O.v === 2);
   Q.day = O.seed;
   while (!O.done && !O.over && O.words.length && !best()) O.words.pop();   // older saves could be stuck
   prefill(); drawOver();
@@ -5935,7 +5951,7 @@ const drawOver = () => {
   $('o-form').hidden = $('o-hint').hidden = !!ended();
   $('o-hint').textContent = O.tip?.at === lastWord() ? 'Show the word (free)' : 'Hint (+1 move)';
   $('o-copy').hidden = $('o-res').hidden = !done; $('o-new').hidden = isDay(); $('o-past').hidden = !isDay();
-  $('o-acct').lastElementChild.textContent = S.user ? S.user.name : 'Sign in'; $('o-acct').setAttribute('aria-label', S.user ? `Account: ${S.user.name}` : 'Sign in');
+  $('o-in').hidden = $('o-up').hidden = !!S.user; $('o-acct').hidden = !S.user; if (S.user) { $('o-acct').textContent = S.user.name; $('o-acct').setAttribute('aria-label', `Account: ${S.user.name}`); }
   const box = $('chain').parentElement; box.scrollTop = box.scrollHeight;   // keep the row being typed in view
 };
 const isDay = () => S.over.mode === 'daily' || S.over.mode === 'past';
@@ -6003,7 +6019,7 @@ $('o-new').onclick = () => { if (W) { openOver(true); save(); } };
 // What gets shared: the score only, never a word. Practice puzzles carry a link to the same puzzle.
 // The link sits between lines of text: Apple Messages splits off a link that starts or ends a message.
 const result = () => {
-  const m = S.over.mode, web = location.protocol === 'https:' ? '\n' + location.origin + location.pathname + (m === 'daily' ? '' : `#${m === 'past' ? 'daily' : m}-${O.seed}`) : '';
+  const m = S.over.mode, web = location.protocol === 'https:' ? '\n' + location.origin + location.pathname + (m === 'daily' ? '' : `#${m === 'past' ? 'daily' : m === 'easy' && O.v === 2 ? 'easy2' : m}-${O.seed}`) : '';
   return `Overlap ${isDay() ? 'daily, ' + dayName(O.seed) : m}\n${'🟨'.repeat(Math.min(O.words.length, 12))}${'💡'.repeat(Math.min(O.hints, 12))} ${plural(moves(), 'move')} (${versus()})${web}\n${tally()}`;
 };
 $('o-copy').onclick = e => share(e.target, result(), $('o-say'));
@@ -6125,7 +6141,7 @@ $('s-form').onsubmit = async e => {
   if (!$('past').hidden) calendar();
 };
 const openAcct = () => { $('a-title').textContent = `Hi, ${S.user.name}`; totals($('a-tot')); show('acct'); };
-$('o-acct').onclick = () => { if (S.user) return openAcct(); then = null; wall = ''; auth('in'); };
+$('o-acct').onclick = () => openAcct();
 $('a-out').onclick = async () => { await account.signOut(); hide('acct'); openOver(); save(); };
 $('a-tut').onclick = () => { hide('acct'); tutorial(); };
 $('a-past').onclick = () => { hide('acct'); openPast(); };
@@ -6156,33 +6172,53 @@ $('p-back').onclick = () => { month--; calendar(); }; $('p-fwd').onclick = () =>
 $('p-cal').onclick = e => { const d = e.target.dataset.d; if (d) playDay(+d); };
 $('o-past').onclick = $('w-past').onclick = $('l-past').onclick = openPast;
 
-/* Tutorial: a two-word practice puzzle, separate from the real game */
+/* Tutorial: a two-word practice puzzle, typed like the real game but kept apart from it.
+   The word to type is ghosted on the board, and the next letter is highlighted. */
 const STEPS = [
-  { h: 'Join the words', t: 'Get from PLANET to ONION. Each new word starts with the last two letters of the one before.', n: 0, b: [['Try it']] },
-  { h: 'Your first word', t: 'PLANET ends in ET. Which word starts with ET?', n: 0, b: [['tiger'], ['ethic', 1]] },
-  { h: 'Nice! One more', t: 'ETHIC ends in IC. Which word starts with IC?', n: 1, b: [['icon', 1], ['chair']] },
-  { h: 'You did it!', t: 'ICON ends in ON, and ONION starts with ON. That joins them up.', n: 2, b: [['Next']] },
-  { h: 'Ready to play', t: "In the real game you type your own words, and fewer is better. Watch out for endings like NG: if no word can follow, it's game over.", n: 2, b: [['Play']] },
+  { h: 'Join the words', t: 'Get from PLANET to ONION. Each new word starts with the last two letters of the one before.', n: 0, b: 'Try it' },
+  { h: 'Your first word', t: 'PLANET ends in ET, so start with ET. Type <mark>ETHIC</mark> and press Add.', n: 0, w: 'ethic' },
+  { h: 'Nice! One more', t: 'ETHIC ends in IC, so start with IC. Type <mark>ICON</mark> and press Add.', n: 1, w: 'icon' },
+  { h: 'You did it!', t: 'ICON ends in ON, and ONION starts with ON. That joins them up.', n: 2, b: 'Next' },
+  { h: 'Ready to play', t: "Now it's your turn to think of the words. Fewer is better. If no word can follow yours, like one ending in NG, it's game over.", n: 2, b: 'Play' },
 ];
-let step = 0;
+let step = 0, wrote = '';
 const drawTut = () => {
-  const s = STEPS[step], words = ['planet', 'ethic', 'icon'].slice(0, s.n + 1), won = s.n === 2;
+  const s = STEPS[step], words = ['planet', 'ethic', 'icon'].slice(0, s.n + 1), won = s.n === 2, w = s.w, full = wrote === w;
   $('t-dots').innerHTML = STEPS.map((_, i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('');
-  $('t-rib').innerHTML = words.map((w, n) => row(w, i => ((n && i < 2) || ((step || n) && i >= w.length - 2) ? 's' : ''))).join('') + (won ? '' : row('  ', 'd s')) + row('onion', i => (won ? (i < 2 ? 's' : '') : i < 2 ? 'd s' : 'd'));
-  if (s.n && step < 4) $('t-rib').children[s.n].classList.add('new');
-  $('t-title').textContent = s.h; $('t-text').textContent = s.t;
-  $('t-acts').innerHTML = s.b.map(([w], i) => `<button data-i="${i}" class="${s.b.length === 1 ? 'main' : ''}">${s.b.length === 1 ? w : up(w)}</button>`).join('');
+  $('t-rib').innerHTML = words.map((w, n) => row(w, i => ((n && i < 2) || ((step || n) && i >= w.length - 2) ? 's' : ''))).join('')
+    + (w ? row(w, i => (i >= wrote.length ? (i === wrote.length ? 'g nx' : 'g') : i < 2 ? 's' : full && i >= w.length - 2 ? 'd s' : 'd')) : '')
+    + row('onion', i => (won ? (i < 2 ? 's' : '') : i < 2 ? 'd s' : 'd'));
+  $('t-form').hidden = $('t-keys').hidden = !w; $('t-acts').hidden = !!w;
+  if (w) {
+    $('t-word').value = wrote; $('t-add').classList.toggle('hot', full);
+    $('t-keys').querySelectorAll('button').forEach(b => b.classList.toggle('hot', b.dataset.k === (full ? 'enter' : w[wrote.length])));
+  } else $('t-acts').innerHTML = `<button class="main">${s.b}</button>`;
   $('t-skip').hidden = step === 4;
 };
-const tutorial = () => { step = 0; drawTut(); show('tut', $('t-acts').firstChild); };
-const endTut = () => { S.tut = 1; save(); hide('tut'); };
-$('t-acts').onclick = e => {
-  const i = e.target.dataset.i; if (!i) return; const s = STEPS[step], [w, right] = s.b[i];
-  if (s.b.length > 1 && !right) { $('t-text').textContent = `Not quite: ${up(w)} starts with ${up(w.slice(0, 2))}. Look for the word that starts with ${step === 1 ? 'ET' : 'IC'}.`; return; }
-  if (step === 4) return endTut();
-  step++; drawTut(); $('t-acts').firstChild.focus({ preventScroll: true });
+const goTut = n => {
+  step = n; const s = STEPS[n]; wrote = s.w ? s.w.slice(0, 2) : '';
+  $('t-title').textContent = s.h; $('t-text').innerHTML = s.t; drawTut();
+  if (n > 1 && n < 4) $('t-rib').children[s.n].classList.add('new');
 };
-$('t-skip').onclick = endTut; $('h-tut').onclick = tutorial;
+const focusTut = () => (STEPS[step].w ? (touch ? $('t-keys').querySelector('.hot') : $('t-word')) : $('t-acts').firstChild);
+const typeTut = v => {
+  const w = STEPS[step].w; v = v.toLowerCase().trim(); if (v.length < 2) v = w.slice(0, 2);
+  if (w.startsWith(v)) { wrote = v; $('t-text').innerHTML = v === w ? `That's it. Now press <mark>Add</mark>.` : STEPS[step].t; }
+  else $('t-text').innerHTML = wrote === w ? `That's the whole word. Press <mark>Add</mark>.` : `Not quite. The next letter is <mark>${up(w[wrote.length])}</mark>.`;
+  drawTut();
+};
+const addTut = () => {
+  const w = STEPS[step].w;
+  if (wrote !== w) { $('t-text').innerHTML = `Keep going. The next letter is <mark>${up(w[wrote.length])}</mark>.`; return; }
+  goTut(step + 1); focusTut().focus({ preventScroll: true });
+};
+const keyTut = k => (k === 'enter' ? addTut() : typeTut(k === 'back' ? wrote.slice(0, -1) : wrote + k));
+const tutorial = () => { goTut(0); show('tut', $('t-acts').firstChild); };
+const endTut = () => { S.tut = 1; save(); hide('tut'); };
+$('t-form').onsubmit = e => { e.preventDefault(); addTut(); };
+$('t-word').oninput = e => typeTut(e.target.value);
+$('t-acts').onclick = e => { if (!e.target.closest('button')) return; if (step === 4) return endTut(); goTut(step + 1); focusTut().focus({ preventScroll: true }); };
+$('t-skip').onclick = endTut; $('h-tut').onclick = $('o-guide').onclick = tutorial;
 
 /* Words are stored as one list. A capital first letter marks a common word. */
 const loadWords = () => {
@@ -6203,11 +6239,13 @@ const press = k => {
 };
 const key = c => `<button type="button" data-k="${c}">${c}</button>`;
 $('keys').innerHTML = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div>${i === 2 ? '<button type="button" class="wide" data-k="enter">Add</button>' : ''}${[...r].map(key).join('')}${i === 2 ? '<button type="button" class="wide" data-k="back" aria-label="Delete letter"><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M9 2h14v16H9L2 10zM13 7l6 6M19 7l-6 6"/></svg></button>' : ''}</div>`).join('');
+$('t-keys').innerHTML = $('keys').innerHTML; $('t-keys').onclick = e => { const b = e.target.closest('button'); if (b) keyTut(b.dataset.k); };
 $('keys').onclick = e => { const b = e.target.closest('button'); if (b) press(b.dataset.k); };
 document.onkeydown = e => {
-  if (top() || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input') || (e.target.closest('button') && /^(Enter| )$/.test(e.key))) return;
+  const tut = top() === $('tut') && STEPS[step].w;
+  if ((top() && !tut) || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input') || (e.target.closest('button') && /^(Enter| )$/.test(e.key) && !(tut && e.key === 'Enter' && e.target.closest('.keys')))) return;
   const k = e.key === 'Enter' ? 'enter' : e.key === 'Backspace' ? 'back' : /^[a-z]$/i.test(e.key) ? e.key.toLowerCase() : '';
-  if (k) { e.preventDefault(); press(k); }
+  if (k) { e.preventDefault(); tut ? keyTut(k) : press(k); }
 };
 if (touch) { $('o-help').textContent = 'Rules'; }
 $('o-help').onclick = () => $('how').scrollIntoView({ behavior: 'smooth' });
@@ -6224,11 +6262,11 @@ segments($('o-modes'), S.over, () => openOver());
 loadWords();
 // A shared link such as #hard-123 opens that same puzzle
 const fromLink = () => {
-  const l = location.hash.match(/^#(easy|medium|hard|daily)-(\d{1,10})$/); if (!l) return false;
+  const l = location.hash.match(/^#(easy2?|medium|hard|daily)-(\d{1,10})$/); if (!l) return false;
   try { history.replaceState(null, '', location.pathname); } catch {}
   if (l[1] === 'daily') { closeWin(); S.over.mode = 'daily'; openOver(); save(); if (+l[2] === today || isPast(+l[2])) playDay(+l[2]); return true; }
-  S.over.mode = l[1]; const seed = +l[2], had = S.over.slots[l[1]];
-  closeWin(); openOver(!had || had.seed !== seed, seed); save();
+  const m = l[1].replace('2', ''), v = l[1] === 'easy' ? 1 : 2; S.over.mode = m; const seed = +l[2], had = S.over.slots[m];
+  closeWin(); openOver(!had || had.seed !== seed || (m === 'easy' && (had.v || 1) !== v), seed, v); save();
   return true;
 };
 if (!fromLink()) openOver();
