@@ -55,14 +55,14 @@ button.main{background:var(--ink);color:var(--on)}
 @media(pointer:coarse) and (max-width:620px){
 .play{display:flex;flex-direction:column;align-items:stretch;gap:10px;height:100vh;height:100dvh;padding-block:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom))}
 .play>header{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.play h1{font-size:30px;flex:1}.play header p{display:none}#o-help{display:block}.play .seg{width:100%}.seg button{flex:1;padding-inline:4px}
-.play .path{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr) auto;gap:8px;border-radius:20px;box-shadow:none}.path>div:first-child{overflow-y:auto}.path small{margin-bottom:4px}
+.play .path{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr) auto;gap:8px;border-radius:20px;box-shadow:none}.path>div:first-child{overflow:hidden auto;margin-inline:-8px;padding-inline:8px}.path small{margin-bottom:4px}
 .play .side{gap:8px}.stat{justify-content:space-between}.stat div{display:flex;align-items:baseline;gap:6px}.stat b{font-size:20px}
 .say{min-height:62px;padding:7px 12px;font-size:15px;line-height:1.4}.keys button{min-height:46px}
 .acts{gap:6px}.acts button{flex:1 1 auto;padding:4px 2px;font-size:14px;white-space:nowrap}}
 @media(pointer:coarse) and (min-width:621px) and (max-height:500px){
 .play{height:100vh;height:100dvh;gap:6px 14px;padding-block:8px max(8px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .play>header{display:flex;align-items:center;gap:8px}.play h1{font-size:22px}.play header p{display:none}#o-help{display:block;order:3;min-height:36px;padding:0 8px;font-size:13px}.seg{flex:1;flex-wrap:nowrap;gap:4px}.seg button{flex:1 1 auto;padding:0 3px;font-size:13px;min-height:36px}
-.play .path{height:100%;min-height:0;grid-template-rows:minmax(0,1fr) auto;gap:6px;box-shadow:none}.path>div:first-child{overflow-y:auto}.path small{display:none}
+.play .path{height:100%;min-height:0;grid-template-rows:minmax(0,1fr) auto;gap:6px;box-shadow:none}.path>div:first-child{overflow:hidden auto;margin-inline:-8px;padding-inline:8px}.path small{display:none}
 .play .side{gap:6px;align-content:space-between;height:100%}.stat div{display:flex;align-items:baseline;gap:6px}.stat b{font-size:17px}.stat span{font-size:13px}.say{min-height:50px;padding:5px 10px;font-size:14px;line-height:1.4}
 .keys{gap:5px}.keys button{min-height:37px}.acts{gap:5px}.acts button{flex:1;padding:0 4px;font-size:14px;min-height:36px;white-space:nowrap}}
 @media(pointer:coarse) and (max-width:620px) and (max-height:620px){.rib i{height:1.6em}.rib{gap:4px}.play h1{font-size:24px}.keys button{min-height:40px}.path small{display:none}.play{gap:6px}.play .side,.keys{gap:5px}}
@@ -5959,6 +5959,17 @@ const openOver = (again, seed, v = 2) => {
 const start = () => `${S.over.mode === 'past' ? `Daily from ${dayName(Q.day, 'long')}. ` : ''}Get from ${up(Q.start)} to ${up(Q.goal)}. Start with a word beginning ${up(Overlap.tail(lastWord()))}.`;
 const ended = () => O.done || O.over;
 const prefill = () => { $('o-word').value = ended() ? '' : Overlap.tail(lastWord()); };
+// A small bounce for an added word and a quick shake for a rejected one. The board is redrawn on every
+// key press, so a redraw part-way through carries the movement on from where it was.
+let motion = null;
+const move = () => {
+  if (!motion || motion.slot !== O || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const past = performance.now() - motion.from, line = $('chain').children[motion.row]; if (!line || !line.animate) return;
+  if (motion.kind === 'bounce') { if (past < 600) [...line.children].forEach((i, n) => i.animate([{ transform: 'none' }, { transform: 'translateY(-8px) scale(1.06)', offset: .4 }, { transform: 'none', offset: .75 }, { transform: 'translateY(-2px)', offset: .87 }, { transform: 'none' }], { duration: 340, delay: Math.min(n, 9) * 28 - past, easing: 'ease-out' })); }
+  else if (past < 320) (motion.box ? [line, $('o-word')] : [line]).forEach(el => el.animate([0, -7, 7, -5, 5, -2, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 320, delay: -past }));
+  motion.box = false;                          // the typing box isn't redrawn, so it only needs starting once
+};
+const nudge = (kind, row) => { motion = { kind, row, slot: O, from: performance.now(), box: kind === 'shake' }; move(); };
 const drawOver = () => {
   const done = O.done, typed = ended() ? '' : $('o-word').value.toLowerCase().trim();
   const pair = Overlap.tail(lastWord()), chain = [Q.start, ...O.words];
@@ -5973,6 +5984,7 @@ const drawOver = () => {
   $('o-copy').hidden = $('o-res').hidden = !done; $('o-new').hidden = isDay(); 
   $('o-in').hidden = $('o-up').hidden = !!S.user; $('o-acct').hidden = !S.user; if (S.user) { $('o-acct').textContent = S.user.name; $('o-acct').setAttribute('aria-label', `Account: ${S.user.name}`); }
   const box = $('chain').parentElement; box.scrollTop = box.scrollHeight;   // keep the row being typed in view
+  move();
 };
 const isDay = () => S.over.mode === 'daily' || S.over.mode === 'past';
 const versus = () => { const d = moves() - Q.par; return d < 0 ? `${-d} under par` : d ? `${d} over par` : 'par'; };
@@ -6027,18 +6039,19 @@ $('o-word').oninput = () => {
   if (!W.all.has(t)) sayO('Keep going.');
   else sayO(e === Overlap.head(Q.goal) ? `${up(t)} ends in ${up(e)}. That reaches the goal.` : `${up(t)} is a word. The next one would start with ${up(e)}.`);
 };
+const no = t => { sayO(t); nudge('shake', O.words.length + 1); };
 $('o-form').onsubmit = e => {
   e.preventDefault(); if (!W || ended()) return;
   const w = $('o-word').value.toLowerCase().trim(), need = Overlap.tail(lastWord());
-  if (!/^[a-z]*$/.test(w)) return sayO('Use letters only.');
-  if (!w.startsWith(need)) return sayO(`The next word has to start with ${up(need)}.`);
-  if (w.length < 4) return sayO('Words need at least four letters.');
-  if (w === Q.start || w === Q.goal || O.words.includes(w)) return sayO(`${up(w)} is already in this puzzle.`);
-  if (!W.all.has(w)) return sayO(`${up(w)} isn't in the word list.`);
+  if (!/^[a-z]*$/.test(w)) return no('Use letters only.');
+  if (!w.startsWith(need)) return no(`The next word has to start with ${up(need)}.`);
+  if (w.length < 4) return no('Words need at least four letters.');
+  if (w === Q.start || w === Q.goal || O.words.includes(w)) return no(`${up(w)} is already in this puzzle.`);
+  if (!W.all.has(w)) return no(`${up(w)} isn't in the word list.`);
   O.words.push(w);
   if (Overlap.tail(w) === Overlap.head(Q.goal)) { O.done = true; if (S.over.mode === 'daily') log(); }
   else if (!best()) O.over = true;
-  prefill(); drawOver();
+  prefill(); drawOver(); nudge('bounce', O.words.length);
   sayO(O.done ? wonO() : O.over ? why() : `Next: a word starting with ${up(Overlap.tail(w))}.`);
   save(); if (O.done) setTimeout(() => O.done && celebrate(), 650); else if (O.over) setTimeout(gameOver, 650); else $('o-word').focus();
 };
