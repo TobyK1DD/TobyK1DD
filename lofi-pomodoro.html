@@ -1282,7 +1282,7 @@ async function doForgot() {
   const email = document.getElementById('fpEmail').value.trim().toLowerCase();
   if (!email) return setMsg('fpMsg','Please enter your email.','err');
   setMsg('fpMsg','Sending reset email…','');
-  const { error } = await sb.auth.resetPasswordForEmail(email);
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL('/reset.html?from=lofi', window.location.origin).href });
   if (error) return setMsg('fpMsg', error.message, 'err');
   setMsg('fpMsg','Reset email sent! Check your inbox ✿','ok');
 }

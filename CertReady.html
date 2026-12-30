@@ -2917,7 +2917,7 @@ async function doForgot() {
   btn.textContent = 'Sending…'; btn.disabled = true;
 
   const { error } = await _supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.href
+    redirectTo: new URL('/reset.html?from=certready', window.location.origin).href
   });
 
   btn.textContent = 'Send Reset Email →'; btn.disabled = false;

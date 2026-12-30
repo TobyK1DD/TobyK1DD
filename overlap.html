@@ -80,7 +80,7 @@ button.main{background:var(--ink);color:var(--on)}
 .card .link{color:inherit}.x svg{display:block}.x[data-close]~h2{padding-inline:46px}.soft,.card p{text-wrap:balance}.tot{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tot div{background:#1c12200f;border-radius:12px;padding:8px 2px;font-size:13px;line-height:1.25}.tot b{display:block;font:400 24px/1.15 "Titan One",sans-serif}
 .best{background:#1c12200f;border-radius:12px;padding:10px 12px;font-weight:800;overflow-wrap:anywhere}.best small{display:block;font-weight:400}.best mark{background:var(--share);color:inherit;border-radius:4px;padding:0 1px}
 .card form{display:grid;gap:10px;text-align:left}.card label{display:grid;gap:4px;font-weight:700;font-size:15px}.card input{font:700 17px "Nunito Sans",sans-serif;min-height:48px;width:100%;border:2px solid #1c1220;border-radius:12px;padding:6px 12px;background:#fff;color:#1c1220}
-.card form .main{background:#1c1220;color:#fff;min-height:52px;font-size:18px}.note{background:#ffe14d59;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.4;text-align:left}
+.card form .main{background:#1c1220;color:#fff;min-height:52px;font-size:18px}.note:empty{display:none}.note{background:#ffe14d59;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.4;text-align:left}
 .card .stack{display:grid;gap:8px}.card .stack button{color:#1c1220;border-color:#1c1220}
 .mon{display:flex;align-items:center;justify-content:space-between}.mon button{color:#1c1220;border-color:#1c1220;width:44px;padding:0}.mon b{font:400 19px "Titan One",sans-serif}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal span{font-size:13px;font-weight:700}.cal button{padding:0;min-height:42px;border-width:2px;border-color:#1c122040;color:#1c1220;border-radius:10px}.cal .got{background:var(--share)!important;border-color:transparent}.cal .now{border-color:#1c1220}.cal button:disabled{border-color:transparent;opacity:.4}
@@ -100,6 +100,7 @@ button.main{background:var(--ink);color:var(--on)}
 @media(max-height:700px){.card .count{font-size:54px}.card{gap:9px}}
 @media(max-height:500px){.card .count{font-size:44px}#tut .card{width:min(100%,680px);padding-top:14px;grid-template-columns:2fr 3fr;align-items:center;gap:6px 14px}#tut .rib{grid-row:1/6;height:100%}#tut .rib i{font-size:16px}#tut h2{padding-right:70px;min-height:40px;display:grid;place-content:center}#tut .card .keys button{min-height:36px}#tut .dots{display:none}#s-form{grid-template-columns:1fr 1fr;gap:8px 12px}#s-form>p,#s-form>.main{grid-column:1/-1}.card input{min-height:42px}.card label{gap:2px}#tut .txt{min-height:42px;font-size:15px}.cal button{min-height:32px}.cal{gap:3px}}
 .src{padding-block:18px max(18px,env(safe-area-inset-bottom));font-size:14px}.src a{color:inherit}
+#win .acts button{padding-inline:6px}#win .x{top:-12px;right:-8px;box-shadow:0 0 0 3px var(--tile)}#win #w-title{padding:0;margin-top:8px}
 /* Top bar. Tall phones get two rows: name and account, then help and past dailies */
 .logo,#o-rules,#o-past{display:none}.logo{font:400 30px/1 "Titan One","Arial Rounded MT Bold",sans-serif;align-self:center}
 @media(pointer:coarse) and (max-width:620px) and (min-height:621px){.play h1,.play #o-help{display:none}.logo,#o-rules{display:block}.logo{flex:1 0 calc(100% - 180px)}.bar{flex-wrap:wrap}.bar #o-in,.bar #o-up,.bar #o-acct{order:1;flex:0 0 auto;padding-inline:12px}.logo{flex:1 1 0}.bar::after{content:"";order:2;flex-basis:100%}#o-guide,#o-arch,#o-rules{order:3}}
@@ -126,7 +127,7 @@ button.main{background:var(--ink);color:var(--on)}
 <div class="wrap src">Par is the shortest route using common words. Rarer words count too, so par can be beaten. Words from SCOWL.</div>
 </main>
 <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="w-title" hidden><canvas id="sky" aria-hidden="true"></canvas>
-<div class="card"><h2 id="w-title">Congratulations!</h2><p><b class="count" id="w-count">0</b> <span class="unit" id="w-unit">moves</span></p><p id="w-par"></p><div class="tot" id="w-tot"></div><pre id="w-text"></pre><div class="best" id="w-best" aria-live="polite" hidden></div>
+<div class="card"><button class="x" data-close id="w-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="w-title">Congratulations!</h2><p><b class="count" id="w-count">0</b> <span class="unit" id="w-unit">moves</span></p><p id="w-par"></p><div class="tot" id="w-tot"></div><pre id="w-text"></pre><div class="best" id="w-best" aria-live="polite" hidden></div>
 <div class="acts"><button class="main" id="w-share">Share result</button><button id="w-route">Reveal best route</button><button id="w-close">See my words</button><button id="w-new">New puzzle</button><button id="w-past">Past dailies</button></div><p id="w-next"></p>
 <p class="soft" id="w-join"><button class="link" data-auth="up">Sign up</button> or <button class="link" data-auth="in">sign in</button> to track your daily play and streaks</p></div></div>
 <div class="win lost" id="lost" role="dialog" aria-modal="true" aria-labelledby="l-title" aria-describedby="l-why" hidden>
@@ -137,7 +138,7 @@ button.main{background:var(--ink);color:var(--on)}
 <div class="win" id="acct" role="dialog" aria-modal="true" aria-labelledby="a-title" hidden><div class="card"><button class="x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="a-title"></h2><div class="tot" id="a-tot"></div><p class="soft">Streaks and stats count daily puzzles finished on the day.</p>
 <div class="stack"><button id="a-past">Past dailies</button><button id="a-tut">Visual how to play</button><button id="a-out">Sign out</button></div></div></div>
 <div class="win" id="auth" role="dialog" aria-modal="true" aria-labelledby="s-title" hidden><div class="card"><button class="x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="s-title"></h2><p id="s-why"></p>
-<form id="s-form" novalidate><label id="s-namel">Name<input id="s-name" maxlength="20" autocomplete="off"></label><label>Email<input id="s-mail" type="email" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label id="s-passl">Password<input id="s-pass" type="password" autocomplete="off"></label>
+<form id="s-form" novalidate><label id="s-namel">Username<input id="s-name" maxlength="30" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"></label><label id="s-maill">Email<input id="s-mail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false"></label><label id="s-passl">Password<input id="s-pass" type="password" autocomplete="current-password"></label>
 <p class="note" id="s-note" role="status"></p><button class="main" id="s-go"></button></form><p id="s-alt"></p></div></div>
 <div class="win" id="tut" role="dialog" aria-modal="true" aria-labelledby="t-title" hidden><div class="card"><div class="dots" id="t-dots" aria-hidden="true"></div><button class="x" id="t-skip">Skip</button><div class="rib" id="t-rib"></div><h2 id="t-title"></h2><p class="txt" id="t-text" aria-live="polite"></p><form id="t-form"><input id="t-word" aria-label="Next word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24"><button class="main" id="t-add">Add</button></form><div class="keys" id="t-keys" role="group" aria-label="Keyboard"></div><div class="acts" id="t-acts"></div></div></div>
 
@@ -5902,7 +5903,7 @@ const fresh = mode => (mode === 'daily' ? today : 1 + Math.floor(Math.random() *
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 let S = { over: { mode: 'daily', slots: {} } };
-// S.user: signed-in demo account. S.log: dailies finished on the day. S.tut: tutorial seen.
+// S.user: name of the signed-in account, S.uid its id. S.log: dailies finished on the day, S.owner the last account it belonged to. S.tut: tutorial seen.
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
 const touch = matchMedia('(pointer:coarse)').matches;
@@ -5992,8 +5993,21 @@ const restart = () => {
   if (!touch) $('o-word').focus();
 };
 
+// The first two letters are locked: edits that would touch them only affect what comes after
+$('o-word').addEventListener('beforeinput', e => {
+  const b = e.target, pair = W && !ended() ? Overlap.tail(lastWord()) : ''; if (!pair || !b.value.toLowerCase().startsWith(pair)) return;
+  const from = b.selectionStart, to = b.selectionEnd, del = e.inputType.startsWith('delete');
+  if (from === 0 && to >= 2 && !del && (e.data || '').toLowerCase().trim().startsWith(pair)) return;   // a whole new word pasted in
+  if (del && to <= 2 && (from < to || e.inputType !== 'deleteContentForward' || to < 2)) return e.preventDefault();
+  if (from < 2) b.setSelectionRange(2, Math.max(2, to));
+});
+let kept = '';
 $('o-word').oninput = () => {
   if (!W || ended()) return;
+  // Catches anything that got past the lock, such as deleting a whole word at once
+  const box = $('o-word'), pair = Overlap.tail(lastWord());
+  if (!box.value.toLowerCase().startsWith(pair)) box.value = box.value.trim().length > 2 && kept.startsWith(pair) ? kept : pair;
+  kept = box.value.toLowerCase();
   const t = $('o-word').value.toLowerCase().trim(); drawOver();
   if (t.length < 4) return;
   const e = Overlap.tail(t);
@@ -6098,11 +6112,11 @@ addEventListener('keydown', e => {
   const t = e.key === 'Escape' && top(); if (!t || t.id === 'lost') return;
   t.id === 'win' ? closeWin() : t.id === 'tut' ? endTut() : hide(t.id);
 });
-document.querySelectorAll('[data-close]').forEach(b => (b.onclick = () => hide(b.closest('.win').id)));
+document.querySelectorAll('[data-close]').forEach(b => (b.onclick = () => (b.id === 'w-x' ? closeWin() : hide(b.closest('.win').id))));
 
 /* Streaks and stats, from dailies finished on the day */
 const dayNo = n => Date.UTC(Math.floor(n / 10000), Math.floor(n / 100) % 100 - 1, n % 100) / 864e5;
-const log = () => { (S.log = S.log || {})[O.seed] = { n: moves(), par: Q.par }; };
+const log = () => { (S.log = S.log || {})[O.seed] = { n: moves(), par: Q.par }; sync(); };
 const stats = () => {
   const L = S.log || {}, days = Object.keys(L).map(k => dayNo(+k)).sort((a, b) => a - b);
   let run = 0, top = 0, prev = NaN;
@@ -6112,14 +6126,78 @@ const stats = () => {
 };
 const totals = box => { const s = stats(); box.innerHTML = [[s.now, 'day streak'], [s.top, 'best streak'], [s.played, 'played'], [s.hit + '%', 'hit par']].map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join(''); };
 
-/* PLACEHOLDER ACCOUNTS. Nothing here is sent anywhere and passwords are never read or kept.
-   To go live, replace the bodies of these four functions with calls to a real sign-in service. */
-const account = {
-  signUp: async ({ name }) => { S.user = { name: S.name = name }; },
-  signIn: async () => { S.user = { name: S.name || 'Player' }; },
-  reset: async () => {},
-  signOut: async () => { S.user = null; },
+/* ACCOUNTS. A Supabase login shared across this site, so signing in or out here
+   does the same for its other apps in this browser.
+   The key is the public one: the database's own rules decide what each person can reach. */
+const SB_URL = 'https://bllxvirgcrpngspmkbtt.supabase.co', SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsbHh2aXJnY3JwbmdzcG1rYnR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2Njk4NjIsImV4cCI6MjA5NTI0NTg2Mn0.dMKkl2a5tN-nNo_G8emXFXM4oSfJwFtuGaUvmNkAXpo';
+const TOKEN = 'sb-bllxvirgcrpngspmkbtt-auth-token';   // where Supabase keeps the login
+const hasToken = () => { try { return !!localStorage.getItem(TOKEN); } catch { return false; } };
+const OFFLINE = "Couldn't reach the server. Check your connection and try again.";
+const oops = t => Object.assign(new Error(t), { mine: true });
+const must = ({ data, error }) => { if (error) throw error; return data; };
+const redraw = () => {
+  drawOver(); if (!$('past').hidden) calendar();
+  if (!S.user) return void (!$('acct').hidden && hide('acct'));
+  if (!$('acct').hidden) totals($('a-tot'));
+  if (!$('win').hidden) { totals($('w-tot')); $('w-tot').hidden = false; $('w-join').hidden = true; }
 };
+// Loaded only when an account is needed, so guests play without it
+let client = null;
+const connect = () => client = client || new Promise((ok, no) => {
+  const el = document.createElement('script'); el.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  el.onload = ok; el.onerror = () => { el.remove(); no(oops(OFFLINE)); }; document.head.append(el);
+}).then(() => {
+  const sb = window.supabase.createClient(SB_URL, SB_KEY);
+  // Deferred: calling Supabase inside this callback can lock it up
+  sb.auth.onAuthStateChange((event, session) => setTimeout(() => {
+    if (session) enter(session.user).catch(() => {}); else if (!hasToken()) leave();
+  }, 0));
+  return sb;
+}).catch(e => { client = null; throw e; });
+const enter = async user => {
+  if (S.uid !== user.id) {
+    if (S.owner && S.owner !== user.id) S.log = {};   // someone else's results on a shared device
+    S.uid = S.owner = user.id; S.user = { name: user.user_metadata?.username || user.email.split('@')[0] };
+    save(); redraw();
+  }
+  await sync();
+};
+const leave = () => { if (!S.user && !S.uid) return; S.user = S.uid = null; save(); openOver(); redraw(); };
+// One row per finished daily. The first result saved for a day is the one that counts.
+const sync = async () => {
+  const uid = S.uid; if (!uid) return;
+  try {
+    const sb = await connect(), rows = must(await sb.from('overlap_dailies').select('day,moves,par').eq('user_id', uid));
+    if (S.uid !== uid) return;
+    const L = S.log = S.log || {}, saved = new Set(rows.map(g => String(g.day)));
+    for (const g of rows) L[g.day] = { n: g.moves, par: g.par };
+    const add = Object.keys(L).filter(d => !saved.has(d)).map(d => ({ user_id: uid, day: +d, moves: L[d].n, par: L[d].par }));
+    save(); redraw();
+    if (add.length) must(await sb.from('overlap_dailies').upsert(add, { onConflict: 'user_id,day', ignoreDuplicates: true }));
+  } catch (e) { console.warn('Streak not synced yet:', e.message || e); }   // still saved here, and sent next time
+};
+addEventListener('online', () => sync());
+const account = {
+  signUp: async ({ name, mail, pass }) => {
+    const sb = await connect(), username = name.toLowerCase().replace(/\s+/g, '_');
+    if (must(await sb.rpc('username_taken', { p_username: username }))) throw oops('That username is already taken.');
+    const { user, session } = must(await sb.auth.signUp({ email: mail, password: pass, options: { data: { username } } }));
+    if (!session) throw oops('Account created. Check your email to confirm it, then sign in.');
+    await enter(user);
+  },
+  // The username-login function checks the password, so emails are never sent to the browser
+  signIn: async ({ name, pass }) => {
+    const sb = await connect(), { data, error } = await sb.functions.invoke('username-login', { body: { username: name, password: pass } });
+    if (error) { const said = await error.context?.json?.().catch(() => null); throw oops(said?.error || OFFLINE); }
+    await enter(must(await sb.auth.setSession(data)).user);
+  },
+  reset: async ({ mail }) => must(await (await connect()).auth.resetPasswordForEmail(mail, { redirectTo: location.origin + '/reset.html?from=overlap' })),
+  signOut: async () => { try { await (await connect()).auth.signOut({ scope: 'local' }); } catch {} try { localStorage.removeItem(TOKEN); } catch {} leave(); },
+};
+const explain = e => e.mine ? e.message
+  : /already (been )?registered/i.test(e.message) || e.code === 'user_already_exists' ? 'That email already has an account. Try signing in, or reset your password.'
+  : e.status === 429 ? 'Too many tries. Please wait a while, then try again.'
+  : !e.status && /fetch|network|load failed/i.test(e.message) ? OFFLINE : e.message || 'Something went wrong. Please try again.';
 let view = 'up', then = null;
 const VIEWS = {
   up: { t: 'Sign up', go: 'Create account', why: 'Keep your streak and play past dailies.', alt: 'Already have an account? <button class="link" data-auth="in">Sign in</button>' },
@@ -6128,28 +6206,32 @@ const VIEWS = {
 };
 let wall = '';
 const auth = v => {
-  const o = VIEWS[view = v]; $('s-title').textContent = o.t; $('s-why').textContent = v !== 'forgot' && wall || o.why; $('s-go').textContent = o.go; $('s-go').hidden = false; $('s-alt').innerHTML = o.alt;
-  $('s-namel').hidden = v !== 'up'; $('s-passl').hidden = v === 'forgot'; $('s-pass').value = '';
-  $('s-note').textContent = v === 'forgot' ? "Preview: accounts aren't live yet, so no email will be sent." : "Preview: accounts aren't live yet. This opens a demo on this device only, so don't use a real password.";
-  show('auth', v === 'up' ? $('s-name') : $('s-mail'));
+  const o = VIEWS[view = v]; $('s-title').textContent = o.t; $('s-why').textContent = (v === 'up' || v === 'in') && wall || o.why; $('s-go').textContent = o.go; $('s-go').hidden = false; $('s-alt').innerHTML = o.alt;
+  $('s-namel').hidden = v === 'forgot'; $('s-maill').hidden = v === 'in'; $('s-passl').hidden = v === 'forgot'; $('s-pass').value = '';
+  $('s-pass').autocomplete = v === 'in' ? 'current-password' : 'new-password';
+  $('s-note').textContent = ''; $('s-go').disabled = false;
+  show('auth', v === 'forgot' ? $('s-mail') : $('s-name'));
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-auth]'); if (!b) return; if ($('auth').hidden) { then = null; wall = ''; } auth(b.dataset.auth); });
 $('s-form').onsubmit = async e => {
-  e.preventDefault();
-  const bad = (t, f) => { $('s-note').textContent = t; f.focus(); }, name = $('s-name').value.trim(), mail = $('s-mail');
-  if (view === 'up' && !name) return bad('Add a name first.', $('s-name'));
-  if (!mail.value.trim() || !mail.checkValidity()) return bad('Enter an email address, like name@example.com.', mail);
-  if (view === 'forgot') { await account.reset(); $('s-go').hidden = true; return void ($('s-note').textContent = "This is where we'd say a reset link is on its way. Accounts aren't live yet, so nothing was sent."); }
-  if ($('s-pass').value.length < (view === 'up' ? 8 : 1)) return bad(view === 'up' ? 'Use at least 8 characters. Any made-up text will do for now.' : 'Enter a password. Any made-up text will do for now.', $('s-pass'));
-  await (view === 'up' ? account.signUp({ name }) : account.signIn());
-  $('s-form').reset(); save(); hide('auth'); drawOver();
-  if (!$('win').hidden) { totals($('w-tot')); $('w-tot').hidden = false; $('w-join').hidden = true; }
+  e.preventDefault(); if ($('s-go').disabled || $('s-go').hidden) return;
+  const v = view, say = t => { $('s-note').textContent = t; }, bad = (t, f) => { say(t); f.focus(); };
+  const name = $('s-name').value.trim(), mail = $('s-mail').value.trim(), pass = $('s-pass').value;
+  if (v === 'up' && name.length < 2) return bad('Choose a username with at least 2 characters.', $('s-name'));
+  if (v === 'in' && !name) return bad('Enter your username.', $('s-name'));
+  if ((v === 'up' || v === 'forgot') && (!mail || !$('s-mail').checkValidity())) return bad('Enter an email address, like name@example.com.', $('s-mail'));
+  if (v !== 'forgot' && pass.length < (v === 'in' ? 1 : 8)) return bad(v === 'in' ? 'Enter your password.' : 'Use at least 8 characters.', $('s-pass'));
+  $('s-go').disabled = true; say('One moment.');
+  try { await account[{ up: 'signUp', in: 'signIn', forgot: 'reset' }[v]]({ name, mail, pass }); }
+  catch (x) { if (view === v) say(explain(x)); return; }
+  finally { if (view === v) $('s-go').disabled = false; }
+  if (v === 'forgot') { if (view === v) { $('s-go').hidden = true; say('If that email has an account, a reset link is on its way. Check your inbox.'); } return; }
+  $('s-form').reset(); hide('auth'); redraw();
   const go = then; then = null; go ? go() : $('win').hidden && $('past').hidden && $('tut').hidden && openAcct();
-  if (!$('past').hidden) calendar();
 };
 const openAcct = () => { $('a-title').textContent = `Hi, ${S.user.name}`; totals($('a-tot')); show('acct'); };
 $('o-acct').onclick = () => openAcct();
-$('a-out').onclick = async () => { await account.signOut(); hide('acct'); openOver(); save(); };
+$('a-out').onclick = async e => { e.target.disabled = true; await account.signOut(); e.target.disabled = false; hide('acct'); };
 $('a-tut').onclick = () => { hide('acct'); tutorial(); };
 $('a-past').onclick = () => { hide('acct'); openPast(); };
 
@@ -6263,8 +6345,9 @@ document.addEventListener('visibilitychange', () => {
 
 let old = null; try { old = JSON.parse(localStorage.getItem(KEY)); } catch {}
 if (old?.over?.slots) S = old;
+if (!S.uid || !hasToken()) S.user = S.uid = null;   // signed out in another app, or left over from the preview accounts
 // A daily finished today before stats existed still counts
-{ const d = S.over.slots.daily; if (d?.done && d.seed === today && !S.log?.[today]) (S.log = S.log || {})[today] = { n: d.words.length + d.hints, par: 3 }; }
+{ const d = S.over.slots.daily; if (d?.done && d.seed === today && !S.owner && !S.log?.[today]) (S.log = S.log || {})[today] = { n: d.words.length + d.hints, par: 3 }; }
 segments($('o-modes'), S.over, () => openOver());
 loadWords();
 // A shared link such as #hard-123 opens that same puzzle
@@ -6277,6 +6360,7 @@ const fromLink = () => {
   return true;
 };
 if (!fromLink()) openOver();
+if (hasToken()) connect().catch(() => {});
 if (!old && !S.tut) tutorial();
 addEventListener('hashchange', fromLink);
 addEventListener('resize', () => drawOver());

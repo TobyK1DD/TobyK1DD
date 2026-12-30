@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reset your password</title>
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f64e4e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{const t=localStorage.getItem('theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('darkmode')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Same colours and window style as main.css, kept here so this page stands alone */
+    :root { --bg:#c8d0d3; --soft:#e3edf0; --field:#fff; --text:#000; --line:#fff; --edge:#5b7480; --red:#f64e4e; --deep:#c42d2d; --good:#3cba6f; }
+    .darkmode { --bg:#121212; --soft:#1e1e1e; --field:#121212; --text:#fff; --edge:#9aa7ad; color-scheme:dark; }
+    * { box-sizing:border-box; margin:0; }
+    [hidden] { display:none !important; }
+    body { min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:24px 16px; background:var(--bg); color:var(--text); font:400 17px/1.5 'Sour Gummy',system-ui,sans-serif; }
+    .win { width:min(100%,430px); border:4px solid var(--line); border-radius:10px; background:var(--soft); overflow:hidden; box-shadow:0 4px 24px #0000001a; }
+    .bar { height:36px; padding:0 10px; display:flex; align-items:center; justify-content:flex-end; gap:5px; background:var(--red); border-bottom:4px solid var(--line); }
+    .bar i { width:13px; height:13px; border-radius:50%; border:2px solid var(--line); background:#f78af2; }
+    .bar i:nth-child(2) { background:#f6c14e; } .bar i:nth-child(3) { background:#aac6d3; }
+    section { padding:28px 26px 30px; display:grid; gap:16px; }
+    h1 { font-size:1.75rem; line-height:1.15; text-wrap:balance; }
+    form { display:grid; gap:14px; }
+    label { display:grid; gap:5px; font-weight:700; }
+    input[type=password], input[type=text], input[type=email] { width:100%; min-height:48px; padding:8px 12px; font:inherit; color:var(--text); background:var(--field); border:3px solid var(--edge); border-radius:8px; }
+    .tick { display:flex; align-items:center; gap:8px; font-weight:400; }
+    .tick input { width:20px; height:20px; accent-color:var(--deep); }
+    button, .go { min-height:50px; padding:10px 20px; font:700 18px/1.4 'Sour Gummy',system-ui,sans-serif; text-align:center; text-decoration:none; color:#fff; background:var(--deep); border:3px solid var(--line); border-radius:8px; cursor:pointer; box-shadow:0 2px 8px #0000001f; }
+    button:hover, .go:hover { background:#a32222; }
+    button:disabled { opacity:.6; cursor:default; }
+    :focus-visible { outline:3px solid var(--text); outline-offset:2px; }
+    h1:focus { outline:none; }
+    .say { padding:9px 12px; border-left:5px solid #f6c14e; border-radius:6px; background:#f6c14e40; font-size:16px; }
+    .say:empty { display:none; }
+    .name { font-weight:700; overflow-wrap:anywhere; }
+  </style>
+</head>
+<body>
+<main class="win">
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <section id="wait"><h1>Checking your link</h1><p>This only takes a moment.</p></section>
+
+  <section id="pick" hidden>
+    <h1 tabindex="-1">Choose a new password</h1>
+    <form novalidate>
+      <input type="text" id="user" autocomplete="username" hidden readonly>
+      <label>New password<input type="password" id="pass" autocomplete="new-password" aria-describedby="hint"></label>
+      <label class="tick"><input type="checkbox" id="see">Show password</label>
+      <p id="hint">Use at least 8 characters.</p>
+      <p class="say" role="status"></p>
+      <button>Save password</button>
+    </form>
+  </section>
+
+  <section id="ask" hidden>
+    <h1 tabindex="-1">Reset your password</h1>
+    <p id="why">Enter your email and we'll send you a link to choose a new one.</p>
+    <form novalidate>
+      <label>Email<input type="email" id="mail" autocomplete="email"></label>
+      <p class="say" role="status"></p>
+      <button>Send reset link</button>
+    </form>
+  </section>
+
+  <section id="done" hidden>
+    <h1 tabindex="-1">Your password is changed</h1>
+    <p id="named" hidden>Your username is <span class="name" id="name"></span>. You can sign in with it and your new password now.</p>
+    <p id="plain">You can sign in with your new password now.</p>
+    <a class="go" id="back" hidden></a>
+  </section>
+  <noscript><section><p>Turn on JavaScript to reset your password.</p></section></noscript>
+</main>
+
+<script>
+// Where "Back to ..." goes, from ?from= in the link. Only the app named there is ever shown.
+const APPS = { certready: ['CertReady', '/CertReady.html'], lofi: ['Lofi Pomodoro', '/lofi-pomodoro.html'], overlap: ['Overlap', '/overlap.html'] };
+const from = new URLSearchParams(location.search).get('from');
+const app = Object.hasOwn(APPS, from) ? APPS[from] : null;
+const SB_URL = 'https://bllxvirgcrpngspmkbtt.supabase.co', SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsbHh2aXJnY3JwbmdzcG1rYnR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2Njk4NjIsImV4cCI6MjA5NTI0NTg2Mn0.dMKkl2a5tN-nNo_G8emXFXM4oSfJwFtuGaUvmNkAXpo';   // the public key
+const $ = id => document.getElementById(id);
+const link = new URLSearchParams(location.hash.slice(1));
+const OFFLINE = "Couldn't reach the server. Check your connection and try again.";
+const show = id => { for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== id; document.title = $(id).querySelector('h1').textContent; $(id).querySelector('h1').focus?.(); };
+const explain = e => e.code === 'same_password' ? "That's already your password. Choose a different one."
+  : e.status === 429 ? 'Too many tries. Please wait a while, then try again.'
+  : !e.status && /fetch|network|load failed/i.test(e.message) ? OFFLINE : e.message || 'Something went wrong. Please try again.';
+
+let sb = null;
+const connect = () => sb ? Promise.resolve(sb) : new Promise((ok, no) => {
+  const el = document.createElement('script'); el.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  el.onload = ok; el.onerror = () => { el.remove(); no(new Error(OFFLINE)); }; document.head.append(el);
+// The login from the link stays on this page only, so whoever is signed in on this browser isn't changed
+}).then(() => sb = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }));
+
+const old = () => { $('ask').querySelector('h1').textContent = 'That link has expired'; $('why').textContent = "Reset links only work once and don't last long. Enter your email and we'll send you a new one."; show('ask'); };
+
+const start = async () => {
+  if (link.has('error') || link.has('error_code')) return old();
+  if (!link.has('access_token')) return show('ask');
+  try {
+    const { data, error } = await (await connect()).auth.setSession({ access_token: link.get('access_token'), refresh_token: link.get('refresh_token') });
+    if (error) throw error;
+    const name = data.user.user_metadata?.username || '';
+    if (name) { $('name').textContent = name; $('user').value = name; $('named').hidden = false; $('plain').hidden = true; }
+    history.replaceState(null, '', location.pathname + location.search);
+    show('pick');
+  } catch (e) {
+    if (e.status && e.status < 500) return old();
+    $('wait').querySelector('h1').textContent = "We couldn't check your link"; $('wait').querySelector('p').textContent = 'Check your connection, then reload this page.';
+  }
+};
+
+const onSend = (id, work) => $(id).querySelector('form').onsubmit = async e => {
+  e.preventDefault(); const say = $(id).querySelector('.say'), go = $(id).querySelector('button'); if (go.disabled) return;
+  const bad = t => { say.textContent = t; $(id).querySelector('label input').focus(); };
+  go.disabled = true; say.textContent = '';
+  try { await work(bad, say, go); } catch (x) { say.textContent = explain(x); } finally { go.disabled = false; }
+};
+onSend('pick', async bad => {
+  const password = $('pass').value; if (password.length < 8) return bad('Use at least 8 characters.');
+  const { error } = await sb.auth.updateUser({ password }); if (error) throw error;
+  $('pass').value = ''; show('done');
+});
+onSend('ask', async (bad, say, go) => {
+  const mail = $('mail').value.trim(); if (!mail || !$('mail').checkValidity()) return bad('Enter an email address, like name@example.com.');
+  const { error } = await (await connect()).auth.resetPasswordForEmail(mail, { redirectTo: location.origin + location.pathname + (app ? '?from=' + from : '') });
+  if (error) throw error;
+  say.textContent = 'If that email has an account, a reset link is on its way. Check your inbox.'; go.hidden = true;
+});
+$('mail').oninput = () => { $('ask').querySelector('button').hidden = false; };
+$('see').onchange = e => { $('pass').type = e.target.checked ? 'text' : 'password'; };
+if (app) { $('back').textContent = 'Back to ' + app[0]; $('back').href = app[1]; $('back').hidden = false; }
+start();
+</script>
+</body>
+</html>
