@@ -7,7 +7,7 @@
 // =====================================================================
 
 const CACHE_PREFIX = 'certready-';
-const CACHE_NAME = CACHE_PREFIX + 'v3';
+const CACHE_NAME = CACHE_PREFIX + 'v4';
 
 // Files the app loads from other sites. Without Supabase the page's main
 // script stops at once, so these have to be saved for offline use too.
