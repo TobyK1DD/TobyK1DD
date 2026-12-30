@@ -2,6 +2,9 @@
 <html lang="en-GB"><head><meta charset="utf-8">
 <title>Overlap</title>
 <meta name="description" content="A daily word puzzle. Each word starts with the last two letters of the one before.">
+<!-- Preview for shared links. If the game or page is renamed, change the title and addresses here. -->
+<meta property="og:type" content="website"><meta property="og:title" content="Overlap: a daily word puzzle"><meta property="og:description" content="Each word starts with the last two letters of the one before. Can you match par today?">
+<meta property="og:url" content="https://tobyk1dd.com/overlap.html"><meta property="og:image" content="https://tobyk1dd.com/word-game-preview.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Letter tiles spelling OVERLAP, APPLE and LEMON, with the shared letters in yellow"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7cc8ff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0c2f52" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Overlap">
@@ -122,8 +125,8 @@ button.main{background:var(--ink);color:var(--on)}
     <div class="acts"><button id="o-hint">Hint</button><button id="o-copy" class="main" hidden>Share result</button><button id="o-res" hidden>See results</button><button id="o-new">New puzzle</button><button id="o-past">Past dailies</button></div>
   </div>
 </div>
-<section class="how" id="how"><div class="wrap"><div class="slab"><div class="rib" id="o-demo" role="img" aria-label="Planet, ethic and icon joined by shared letters"></div></div>
-<div class="txt"><h2>How to play</h2><p>Planet ends in ET, so ethic can follow. Ethic ends in IC, so icon can follow. The yellow letters belong to both words.</p><p>You win when your last word ends in the two letters that start the goal. Words need at least four letters, and you can't repeat one.</p><p>Choose carefully, because a word stays once you add it. If no common words can get you from there to the goal, it's game over and you start the puzzle again. Nothing common starts with NG, so watch out for words ending in -ing.</p><p>Each hint adds one move to your score.</p><button class="link" id="h-tut">Visual how to play</button></div></div></section>
+<section class="how" id="how"><div class="wrap"><div class="slab"><div class="rib" id="o-demo" role="img" ></div></div>
+<div class="txt"><h2>How to play</h2><p id="h-eg"></p><p>You win when your last word ends in the two letters that start the goal. Words need at least four letters, and you can't repeat one.</p><p>Choose carefully, because a word stays once you add it. If no common words can get you from there to the goal, it's game over and you start the puzzle again. Nothing common starts with NG, so watch out for words ending in -ing.</p><p>Each hint adds one move to your score.</p><button class="link" id="h-tut">Visual how to play</button></div></div></section>
 <div class="wrap src">Par is the shortest route using common words. Rarer words count too, so par can be beaten. Words from SCOWL.</div>
 </main>
 <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="w-title" hidden><canvas id="sky" aria-hidden="true"></canvas>
@@ -5925,7 +5928,12 @@ const row = (w, k = '') => `<div class="row${w.length > 11 ? ' long' : ''}">${[.
 // One row per word. Shared pairs are yellow in both. typed is the row being written.
 const ladder = (words, typed = '') => words.map((w, n) => row(w, i => ((n && i < 2) || ((typed || n < words.length - 1) && i >= w.length - 2) ? 's' : ''))).join('')
   + (typed ? row(typed.length > 2 ? typed : typed + ' ', i => (i < 2 ? 's' : typed.length > 3 && i >= typed.length - 2 ? 'd s' : 'd')) : '');
-$('o-demo').innerHTML = ladder(['planet', 'ethic', 'icon']);
+// The example words in How to play and the tutorial. To change them, edit only this line:
+// each word, and then the goal, must start with the last two letters of the one before.
+const DEMO = ['overlap', 'apple', 'lemon'], DEMO_GOAL = 'onion';
+{ const [a, b, c] = DEMO, end = w => up(Overlap.tail(w)), cap = w => up(w[0]) + w.slice(1);
+  $('o-demo').innerHTML = ladder(DEMO); $('o-demo').setAttribute('aria-label', `${cap(a)}, ${b} and ${c} joined by shared letters`);
+  $('h-eg').textContent = `${cap(a)} ends in ${end(a)}, so ${b} can follow. ${cap(b)} ends in ${end(b)}, so ${c} can follow. The yellow letters belong to both words.`; }
 const lastWord = () => (O.words.length ? O.words[O.words.length - 1] : Q.start);
 const best = (w = lastWord()) => Overlap.route(W.by, Overlap.tail(w), Overlap.head(Q.goal), new Set([Q.start, Q.goal, ...O.words, w]));
 const moves = () => O.words.length + O.hints;  // every hint costs a move
@@ -6263,20 +6271,21 @@ $('o-arch').onclick = $('o-past').onclick = $('w-past').onclick = $('l-past').on
 
 /* Tutorial: a two-word practice puzzle, typed like the real game but kept apart from it.
    The word to type is ghosted on the board, and the next letter is highlighted. */
+const [D1, D2, D3] = DEMO.map(up), endOf = w => Overlap.tail(w);
 const STEPS = [
-  { h: 'Join the words', t: 'Get from PLANET to ONION. Each new word starts with the last two letters of the one before.', n: 0, b: 'Try it' },
-  { h: 'Your first word', t: 'PLANET ends in ET, so start with ET. Type <mark>ETHIC</mark> and press Add.', n: 0, w: 'ethic' },
-  { h: 'Nice! One more', t: 'ETHIC ends in IC, so start with IC. Type <mark>ICON</mark> and press Add.', n: 1, w: 'icon' },
-  { h: 'You did it!', t: 'ICON ends in ON, and ONION starts with ON. That joins them up.', n: 2, b: 'Next' },
+  { h: 'Join the words', t: `Get from ${D1} to ${up(DEMO_GOAL)}. Each new word starts with the last two letters of the one before.`, n: 0, b: 'Try it' },
+  { h: 'Your first word', t: `${D1} ends in ${endOf(D1)}, so start with ${endOf(D1)}. Type <mark>${D2}</mark> and press Add.`, n: 0, w: DEMO[1] },
+  { h: 'Nice! One more', t: `${D2} ends in ${endOf(D2)}, so start with ${endOf(D2)}. Type <mark>${D3}</mark> and press Add.`, n: 1, w: DEMO[2] },
+  { h: 'You did it!', t: `${D3} ends in ${endOf(D3)}, and ${up(DEMO_GOAL)} starts with ${endOf(D3)}. That joins them up.`, n: 2, b: 'Next' },
   { h: 'Ready to play', t: "Now it's your turn to think of the words. Fewer is better. If no word can follow yours, like one ending in NG, it's game over.", n: 2, b: 'Play' },
 ];
 let step = 0, wrote = '';
 const drawTut = () => {
-  const s = STEPS[step], words = ['planet', 'ethic', 'icon'].slice(0, s.n + 1), won = s.n === 2, w = s.w, full = wrote === w;
+  const s = STEPS[step], words = DEMO.slice(0, s.n + 1), won = s.n === 2, w = s.w, full = wrote === w;
   $('t-dots').innerHTML = STEPS.map((_, i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('');
   $('t-rib').innerHTML = words.map((w, n) => row(w, i => ((n && i < 2) || ((step || n) && i >= w.length - 2) ? 's' : ''))).join('')
     + (w ? row(w, i => (i >= wrote.length ? (i === wrote.length ? 'g nx' : 'g') : i < 2 ? 's' : full && i >= w.length - 2 ? 'd s' : 'd')) : '')
-    + row('onion', i => (won ? (i < 2 ? 's' : '') : i < 2 ? 'd s' : 'd'));
+    + row(DEMO_GOAL, i => (won ? (i < 2 ? 's' : '') : i < 2 ? 'd s' : 'd'));
   $('t-form').hidden = $('t-keys').hidden = !w; $('t-acts').hidden = !!w;
   if (w) {
     $('t-word').value = wrote; $('t-add').classList.toggle('hot', full);
