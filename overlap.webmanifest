@@ -1,0 +1,26 @@
+{
+  "id": "/overlap.html",
+  "name": "Overlap",
+  "short_name": "Overlap",
+  "description": "A daily word puzzle. Each word starts with the last two letters of the one before.",
+  "lang": "en-GB",
+  "start_url": "/overlap.html",
+  "scope": "/overlap.html",
+  "display": "standalone",
+  "background_color": "#7cc8ff",
+  "theme_color": "#7cc8ff",
+  "icons": [
+    {
+      "src": "/overlap-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/overlap-icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
