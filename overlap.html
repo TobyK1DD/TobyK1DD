@@ -105,7 +105,7 @@ button.main{background:var(--ink);color:var(--on)}
 @media(pointer:coarse) and (min-width:621px) and (max-width:760px) and (max-height:500px){.play h1{display:none}}
 @media(max-height:700px){.card .count{font-size:54px}.card{gap:9px}}
 @media(max-height:500px){.card .count{font-size:44px}#tut .card{width:min(100%,680px);padding-top:14px;grid-template-columns:2fr 3fr;align-items:center;gap:6px 14px}#tut .rib{grid-row:1/6;height:100%}#tut .rib i{font-size:16px}#tut h2{padding-right:70px;min-height:40px;display:grid;place-content:center}#tut .card .keys button{min-height:36px}#tut .dots{display:none}#s-form{grid-template-columns:1fr 1fr;gap:8px 12px}#s-form>p,#s-form>.main{grid-column:1/-1}.card input{min-height:42px}.card label{gap:2px}#tut .txt{min-height:42px;font-size:15px}.cal button{min-height:32px}.cal{gap:3px}}
-.next{font-weight:800}.next .link{font-weight:800}.src{padding-block:18px max(18px,env(safe-area-inset-bottom));font-size:14px}.src a{color:inherit}.src .link{font-weight:800;margin-top:6px;padding-block:8px}#u-word{text-transform:uppercase}#sug .card p{text-wrap:balance}
+.next{font-weight:800}.next .link{font-weight:800}.src{padding-block:18px max(18px,env(safe-area-inset-bottom));font-size:14px}.src a{color:inherit}.src .link{font-weight:800;margin-top:6px;padding-block:8px}#w-vs{font-weight:800;font-size:18px}#d-who{font-weight:800;font-size:18px;overflow-wrap:anywhere}#u-word{text-transform:uppercase}#sug .card p{text-wrap:balance}
 #win .acts button{padding-inline:6px}#win .x{top:-12px;right:-8px;box-shadow:0 0 0 3px var(--tile)}#win #w-title{padding:0;margin-top:8px}
 .medals{display:flex;justify-content:center;gap:16px}.medal{display:grid;justify-items:center;gap:4px;font-size:13px;color:#5b4f5e}.medal b,.pin{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;font:400 21px/1 "Titan One",sans-serif;border:3px dashed #1c122055}.medal.got{color:#1c1220;font-weight:800}.medal.got b,.pin{border:0;color:#1c1220;background:var(--share);box-shadow:inset 0 0 0 4px #1c1220,inset 0 0 0 6px #fff6ee}
 .medal.got:nth-child(1) b{background:#7cc8ff}.medal.got:nth-child(3) b{background:#ff8fb0}.pin{display:grid;flex:0 0 42px;width:42px;height:42px;font-size:16px;vertical-align:middle;margin-right:4px}#w-badge{font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:left}#o-say .link{padding:2px 0;font-weight:800}
@@ -143,7 +143,7 @@ button.main{background:var(--ink);color:var(--on)}
 <div class="wrap src">Par is the shortest route using common words. Rarer words count too, so par can be beaten. Words from ENABLE and SCOWL.<br><button class="link" id="f-sug">Suggest a word</button></div>
 </main>
 <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="w-title" hidden><canvas id="sky" aria-hidden="true"></canvas>
-<div class="card"><button class="x" data-close id="w-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="w-title">Congratulations!</h2><p><b class="count" id="w-count">0</b> <span class="unit" id="w-unit">moves</span></p><p id="w-par"></p><div class="tot" id="w-tot"></div><p id="w-badge"></p><pre id="w-text"></pre><div class="best" id="w-best" aria-live="polite" hidden></div>
+<div class="card"><button class="x" data-close id="w-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="w-title">Congratulations!</h2><p><b class="count" id="w-count">0</b> <span class="unit" id="w-unit">moves</span></p><p id="w-par"></p><p id="w-vs" hidden></p><div class="tot" id="w-tot"></div><p id="w-badge"></p><pre id="w-text"></pre><div class="best" id="w-best" aria-live="polite" hidden></div>
 <div class="acts"><button class="main" id="w-share">Share result</button><button id="w-route">Reveal best route</button><button id="w-close">See my words</button><button id="w-new">New puzzle</button><button id="w-past">Past dailies</button></div><p id="w-next"></p>
 <p class="soft" id="w-join"><button class="link" data-auth="up">Sign up</button> or <button class="link" data-auth="in">sign in</button> to track your daily play and streaks</p></div></div>
 <div class="win lost" id="lost" role="dialog" aria-modal="true" aria-labelledby="l-title" aria-describedby="l-why" hidden>
@@ -154,6 +154,7 @@ button.main{background:var(--ink);color:var(--on)}
 <div class="opt"><button class="flip" id="g-sound" role="switch" aria-checked="false"><span><b>Sounds</b><small>Soft notes when you add a word or win</small></span><i aria-hidden="true"></i></button></div></div></div>
 <div class="win" id="sug" role="dialog" aria-modal="true" aria-labelledby="u-title" hidden><div class="card"><button class="x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="u-title">Suggest a word</h2><p>Know a word the game should accept? Send it in to be checked.</p>
 <form id="u-form" novalidate><label>Your word<input id="u-word" maxlength="24" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"></label><p class="note" id="u-note" role="status"></p><button class="main" id="u-go">Send</button></form></div></div>
+<div class="win" id="dare" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-describedby="d-who" hidden><div class="card"><button class="x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="d-title"></h2><p id="d-who"></p><p><b class="count" id="d-n"></b> <span class="unit" id="d-unit"></span></p><p id="d-text"></p><div class="acts"><button class="main" id="d-go">Play</button></div></div></div>
 <div class="win" id="past" role="dialog" aria-modal="true" aria-labelledby="p-title" hidden><div class="card"><button class="x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="p-title">Past dailies</h2>
 <div class="mon"><button id="p-back" aria-label="Previous month">&lt;</button><b id="p-month" aria-live="polite"></b><button id="p-fwd" aria-label="Next month">&gt;</button></div><div class="cal" id="p-cal"></div><p class="soft" id="p-note"></p></div></div>
 <div class="win" id="acct" role="dialog" aria-modal="true" aria-labelledby="a-title" hidden><div class="card"><button class="x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="a-title"></h2><div class="tot" id="a-tot"></div><div class="medals" id="a-badges" role="img"></div><p class="soft">Streaks, badges and stats count daily puzzles finished on the day.</p>
@@ -11767,6 +11768,26 @@ const moves = () => O.away ?? O.words.length + O.hints;  // every hint costs a m
 // Dailies from 2 January 2027 need at least four everyday words to open with, none of them a dead end.
 // A day without them moves on to the next pair of words; every other day keeps the puzzle it always had.
 const fairOpen = pair => (W.by.get(pair) || []).filter(w => W.known.has(w) && W.by.has(Overlap.tail(w))).length >= 4;
+// Special words on special days. Two pairs for each, taken in turn: the first in 2027, the second in 2028, and so on.
+const THEMES = {
+  101: ["New Year's Day", '🎆', 'fresh year', 'resolution calendar'], 214: ["Valentine's Day", '💘', 'love heart', 'roses romance'],
+  317: ["St Patrick's Day", '☘️', 'clover fortune', 'rainbow charm'], 401: ["April Fools' Day", '🤡', 'joke fool', 'surprise joke'],
+  422: ['Earth Day', '🌍', 'planet earth', 'river forest'], easter: ['Easter', '🐣', 'chocolate eggs', 'easter basket'],
+  621: ['Midsummer', '☀️', 'summer solstice', 'sunshine holiday'], 1031: ['Halloween', '🎃', 'monster candy', 'pumpkin spooky'],
+  1105: ['Bonfire Night', '🔥', 'bonfire sparkler', 'rocket spark'], 1224: ['Christmas Eve', '🎄', 'reindeer tinsel', 'elves carol'],
+  1225: ['Christmas Day', '🎅', 'snowman turkey', 'cracker festive'], 1226: ['Boxing Day', '🎁', 'sale bargain', 'puzzle family'],
+  1231: ["New Year's Eve", '🥂', 'party countdown', 'champagne sparkle'],
+};
+const easter = y => {                          // month and day of Easter Sunday, as 328 for 28 March
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, x = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+  return Math.floor(x / 31) * 100 + x % 31 + 1;
+};
+const themed = day => {
+  const y = Math.floor(day / 10000), md = day % 10000, t = day >= 20270102 && (md === easter(y) ? THEMES.easter : THEMES[md]); if (!t) return null;
+  const [start, goal] = t[2 + (y + 1) % 2].split(' ');
+  return { start, goal, par: Overlap.route(W.by, Overlap.tail(start), Overlap.head(goal), new Set([start, goal])).length, theme: t[0], badge: t[1] };
+};
 // v 2 is the gentler easy mode. Easy puzzles saved or shared before it keep their old words.
 const openOver = (again, seed, v = 2) => {
   const st = S.over; if (st.mode === 'past' && !(S.user && isPast(st.day))) st.mode = 'daily';
@@ -11774,7 +11795,7 @@ const openOver = (again, seed, v = 2) => {
   document.querySelectorAll('#o-modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
   O = st.slots[slot];
   if (!O || again || (m === 'daily' && O.seed !== today) || O.gave) O = st.slots[slot] = { seed: m === 'past' ? st.day : seed || fresh(m), words: [], hints: 0, done: false, v };
-  Q = Overlap.make(Overlap.rng(O.seed), W.by, W.ends, { daily: [3], past: [3], easy: [2], medium: [3], hard: [4] }[m], m === 'easy' && O.v === 2, isDay() && O.seed >= 20270102 ? fairOpen : null);
+  Q = isDay() && themed(O.seed) || Overlap.make(Overlap.rng(O.seed), W.by, W.ends, { daily: [3], past: [3], easy: [2], medium: [3], hard: [4] }[m], m === 'easy' && O.v === 2, isDay() && O.seed >= 20270102 ? fairOpen : null);
   Q.day = O.seed;
   if (O.words.length && Overlap.head(O.words[0]) !== Overlap.tail(Q.start)) Object.assign(O, { words: [], hints: 0, done: false, over: false, quit: false, tip: null });   // played before that day's words were swapped
   if (O.over && !O.quit && best()) O.over = false;   // ended under the old rule, but still winnable
@@ -11783,7 +11804,7 @@ const openOver = (again, seed, v = 2) => {
   sayO(O.done ? wonO() : O.over ? why() : start());
   gameOver();
 };
-const start = () => `${S.over.mode === 'past' ? `Daily from ${dayName(Q.day, 'long')}. ` : ''}Get from ${up(Q.start)} to ${up(Q.goal)}. Start with a word beginning ${up(Overlap.tail(lastWord()))}.`;
+const start = () => `${S.over.mode === 'past' ? `Daily from ${dayName(Q.day, 'long')}. ` : ''}${Q.theme ? `${Q.theme} special! ` : ''}Get from ${up(Q.start)} to ${up(Q.goal)}. Start with a word beginning ${up(Overlap.tail(lastWord()))}.`;
 const ended = () => O.done || O.over;
 // A rejected word stays up in red for a moment, then clears back to its two locked letters.
 // Typing sooner clears it straight away, so the new letters are kept.
@@ -11846,6 +11867,15 @@ const countdown = () => {
   }
 };
 setInterval(() => W && countdown(), 10000);
+// Someone shared this puzzle with their score: say so before the first word, and settle it at the end
+let dared = false;
+const dare = () => {
+  const r = O.rival; dared = false; if (!r || O.words.length || O.hints || ended()) return false;
+  $('d-title').textContent = 'Can you beat it?'; $('d-who').textContent = `${r.name || 'Your friend'} did this one in`;
+  $('d-n').textContent = r.n; $('d-unit').textContent = r.n === 1 ? 'move' : 'moves'; $('d-text').textContent = `${up(Q.start)} to ${up(Q.goal)}, ${S.over.mode}. Par is ${Q.par}.`;
+  show('dare', $('d-go')); return true;
+};
+const verdict = () => { const r = O.rival, n = moves(), who = r.name || 'your friend'; return n < r.n ? `You beat ${who} by ${r.n - n}!` : n > r.n ? `${who[0].toUpperCase() + who.slice(1)} wins this one by ${n - r.n}.` : `You tied with ${who}.`; };
 // Golf's names for finishing under par
 const bird = () => ['', 'birdie', 'eagle', 'albatross'][Math.max(0, Q.par - moves())] || '';
 const versus = () => { const d = moves() - Q.par; return d < 0 ? `${bird()}, ${-d} under par` : d ? `${d} over par` : 'par'; };
@@ -11996,9 +12026,9 @@ $('o-new').onclick = () => {
 // What gets shared: the score only, never a word. Practice puzzles carry a link to the same puzzle.
 // The link sits between lines of text: Apple Messages splits off a link that starts or ends a message.
 const result = () => {
-  const m = S.over.mode, web = location.protocol === 'https:' ? '\n' + location.origin + location.pathname + (m === 'daily' ? '' : `#${m === 'past' ? 'daily' : m === 'easy' && O.v === 2 ? 'easy2' : m}-${O.seed}`) : '';
-  if (O.away != null) return `Overlap daily, ${dayName(O.seed)}\n${O.over ? `❌ Game over after ${plural(moves(), 'move')}` : `${plural(moves(), 'move')} (${versus()})`}${web}\n${O.over ? 'Can you do better?' : 'Can you match it?'}`;
-  return `Overlap ${isDay() ? 'daily, ' + dayName(O.seed) : m}\n${'🟨'.repeat(Math.min(O.words.length, 12))}${'💡'.repeat(Math.min(O.hints, 12))} ${O.over ? `❌ Game over after ${plural(moves(), 'move')}` : `${plural(moves(), 'move')} (${versus()})`}${web}\n${tally()}`;
+  const m = S.over.mode, web = location.protocol === 'https:' ? '\n' + location.origin + location.pathname + (m === 'daily' ? '' : `#${m === 'past' ? 'daily' : m === 'easy' && O.v === 2 ? 'easy2' : m}-${O.seed}${m !== 'past' && O.done ? `-${moves()}${S.user ? '-' + encodeURIComponent(S.user.name) : ''}` : ''}`) : '';
+  if (O.away != null) return `Overlap daily, ${dayName(O.seed)}${Q.badge ? ' ' + Q.badge : ''}\n${O.over ? `❌ Game over after ${plural(moves(), 'move')}` : `${plural(moves(), 'move')} (${versus()})`}${web}\n${O.over ? 'Can you do better?' : 'Can you match it?'}`;
+  return `Overlap ${isDay() ? 'daily, ' + dayName(O.seed) + (Q.badge ? ' ' + Q.badge : '') : m}\n${'🟨'.repeat(Math.min(O.words.length, 12))}${'💡'.repeat(Math.min(O.hints, 12))} ${O.over ? `❌ Game over after ${plural(moves(), 'move')}` : `${plural(moves(), 'move')} (${versus()})`}${web}\n${tally()}`;
 };
 $('o-copy').onclick = e => share(e.target, result(), $('o-say'));
 
@@ -12051,7 +12081,7 @@ const celebrate = quiet => {
   const b = bird(); $('w-title').textContent = b ? `${b === 'birdie' ? 'A' : 'An'} ${b}!` : 'Congratulations!'; $('win').classList.toggle('under', !!b);
   $('w-count').textContent = n; $('w-unit').textContent = n === 1 ? 'move' : 'moves';
   $('w-par').textContent = d < 0 ? `That's ${-d} under par.` : d ? `Par was ${Q.par}.` : 'You matched par.';
-  $('w-text').textContent = result(); $('w-share').textContent = 'Share result'; $('w-new').hidden = isDay(); $('w-past').hidden = !isDay();
+  $('w-vs').hidden = !O.rival; if (O.rival) $('w-vs').textContent = verdict(); $('w-text').textContent = result(); $('w-share').textContent = 'Share result'; $('w-new').hidden = isDay(); $('w-past').hidden = !isDay();
   $('w-tot').hidden = !S.user; $('w-join').hidden = !!S.user; if (S.user) totals($('w-tot')); drawBadge();
   $('w-close').hidden = O.away != null; $('w-best').hidden = true; $('w-route').hidden = false;
   // The fireworks get the whole screen first, then the card. A tap skips ahead.
@@ -12295,7 +12325,7 @@ const addTut = () => {
 };
 const keyTut = k => (k === 'enter' ? addTut() : typeTut(k === 'back' ? wrote.slice(0, -1) : wrote + k));
 const tutorial = () => { goTut(0); show('tut', $('t-acts').firstChild); };
-const endTut = () => { S.tut = 1; save(); hide('tut'); if (!top()) askHome(); };
+const endTut = () => { S.tut = 1; save(); hide('tut'); if (!top() && !(dared && dare())) askHome(); };
 $('t-form').onsubmit = e => { e.preventDefault(); addTut(); };
 $('t-word').oninput = e => typeTut(e.target.value);
 $('t-acts').onclick = e => { if (!e.target.closest('button')) return; if (step === 4) return endTut(); goTut(step + 1); focusTut().focus({ preventScroll: true }); };
@@ -12324,6 +12354,7 @@ $('m-add').onclick = async () => {
   $('m-title').textContent = 'How to add it'; $('m-steps').innerHTML = homeSteps().map(t => `<li>${t}</li>`).join(''); $('m-steps').hidden = false; $('m-add').hidden = true;
   $('m-text').hidden = !S.user; $('m-text').textContent = "You'll need to sign in again the first time you open it."; $('m-no').textContent = 'Got it'; $('m-no').focus({ preventScroll: true });
 };
+$('d-go').onclick = () => { hide('dare'); if (!touch) $('o-word').focus({ preventScroll: true }); };
 $('m-no').onclick = () => hide('home');
 $('h-home').hidden = !touch || asApp(); $('h-home').onclick = () => askHome(true);
 $('t-skip').onclick = endTut; $('h-tut').onclick = $('o-guide').onclick = tutorial;
@@ -12399,13 +12430,16 @@ if (!S.uid || !hasToken()) S.user = S.uid = null;   // signed out in another app
 { const d = S.over.slots.daily; if (d?.done && d.seed === today && !S.owner && !S.log?.[today]) (S.log = S.log || {})[today] = { n: d.words.length + d.hints, par: 3 }; }
 segments($('o-modes'), S.over, () => openOver());
 loadWords();
-// A shared link such as #hard-123 opens that same puzzle
+// A name from a link is only ever shown as plain text, trimmed to ordinary characters
+const friend = s => { try { return decodeURIComponent(s || '').replace(/_/g, ' ').replace(/[^\p{L}\p{N} .'-]/gu, '').trim().slice(0, 20).replace(/^./, c => c.toUpperCase()); } catch { return ''; } };
+// A shared link such as #hard-123-4-toby opens that same puzzle and says the score to beat. The score and name are optional.
 const fromLink = () => {
-  const l = location.hash.match(/^#(easy2?|medium|hard|daily)-(\d{1,10})$/); if (!l) return false;
+  const l = location.hash.match(/^#(easy2?|medium|hard|daily)-(\d{1,10})(?:-(\d{1,2})(?:-([^#]{1,120}))?)?$/); if (!l) return false;
   try { history.replaceState(null, '', location.pathname); } catch {}
   if (l[1] === 'daily') { closeWin(); S.over.mode = 'daily'; openOver(); save(); if (+l[2] === today || isPast(+l[2])) playDay(+l[2]); return true; }
   const m = l[1].replace('2', ''), v = l[1] === 'easy' ? 1 : 2; S.over.mode = m; const seed = +l[2], had = S.over.slots[m];
-  closeWin(); openOver(!had || had.seed !== seed || (m === 'easy' && (had.v || 1) !== v), seed, v); save();
+  closeWin(); openOver(!had || had.seed !== seed || (m === 'easy' && (had.v || 1) !== v), seed, v);
+  if (+l[3] && !O.done) { O.rival = { n: +l[3], name: friend(l[4]) }; if (!S.tut && !old) dared = true; else dare(); } save();
   return true;
 };
 if (!fromLink()) openOver();
