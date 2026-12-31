@@ -73,7 +73,7 @@ button.main{background:var(--ink);color:var(--on)}
 .card pre{margin:0;padding:10px 12px;border-radius:12px;background:#1c12200f;font:700 15px/1.5 "Nunito Sans",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
 .card .acts button{flex:1 1 130px;color:#1c1220;border-color:#1c1220}.card .acts .main,.card .acts .main:hover{flex-basis:100%;background:#1c1220;color:#fff;min-height:52px;font-size:18px}.card button:not(.main):hover{background:#1c122014}.card :focus-visible{outline-color:#1c1220}
 @keyframes fade{from{opacity:0}}@keyframes pop{from{transform:scale(.7);opacity:0}}
-.lost .card{box-shadow:0 8px 0 #ff5c8a}.lost .rib{justify-content:center}.lost .row i{font-size:clamp(14px,5vw,24px);width:1.55em;flex:0 1 1.55em;box-shadow:inset 0 0 0 2px #1c122030}.lost .row i.end{background:#ff5c8a;box-shadow:none}.lost .long i{font-size:clamp(11px,3.4vw,16px)}
+.lost .card{box-shadow:0 8px 0 #ff5c8a}.lost .rib{justify-content:center}.lost .row i{font-size:clamp(14px,5vw,24px);width:1.55em;flex:0 1 1.55em;box-shadow:inset 0 0 0 2px #1c122030}#chain .no i:not(:empty){background:#d91f3a;color:#fff;box-shadow:none}.lost .row i.end{background:#ff5c8a;box-shadow:none}.lost .long i{font-size:clamp(11px,3.4vw,16px)}
 @media(max-height:500px){.card{width:min(100%,560px);padding:14px 18px;gap:8px}.card h2{font-size:24px}.card .count{font-size:44px;display:inline}.card pre{padding:6px 10px;font-size:13px;line-height:1.35}.card .acts .main{flex:1 1 130px!important;min-height:44px;font-size:16px}}
 .bar{grid-area:bar;display:flex;justify-content:flex-end;gap:8px}#o-acct{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(min-width:621px){.play{grid-template-areas:"bar bar" "board head" "board side";grid-template-rows:auto auto 1fr}}
@@ -11768,15 +11768,21 @@ const openOver = (again, seed, v = 2) => {
 };
 const start = () => `${S.over.mode === 'past' ? `Daily from ${dayName(Q.day, 'long')}. ` : ''}Get from ${up(Q.start)} to ${up(Q.goal)}. Start with a word beginning ${up(Overlap.tail(lastWord()))}.`;
 const ended = () => O.done || O.over;
-const prefill = () => { $('o-word').value = ended() ? '' : Overlap.tail(lastWord()); };
+// A rejected word stays up in red for a moment, then clears back to its two locked letters.
+// Typing sooner clears it straight away, so the new letters are kept.
+let bad = 0;
+const settle = () => { if (!bad) return false; prefill(); motion = null; drawOver(); return true; };
+const prefill = () => { clearTimeout(bad); bad = 0; $('o-word').value = ended() ? '' : Overlap.tail(lastWord()); };
 // A small bounce for an added word and a quick shake for a rejected one. The board is redrawn on every
 // key press, so a redraw part-way through carries the movement on from where it was.
 let motion = null;
 const move = () => {
+  if (bad) $('chain').lastElementChild.classList.add('no');
   if (!motion || motion.slot !== O || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const past = performance.now() - motion.from, line = $('chain').children[motion.row]; if (!line || !line.animate) return;
   if (motion.kind === 'bounce') { if (past < 600) [...line.children].forEach((i, n) => i.animate([{ transform: 'none' }, { transform: 'translateY(-8px) scale(1.06)', offset: .4 }, { transform: 'none', offset: .75 }, { transform: 'translateY(-2px)', offset: .87 }, { transform: 'none' }], { duration: 340, delay: Math.min(n, 9) * 28 - past, easing: 'ease-out' })); }
   else if (past < 320) (motion.box ? [line, $('o-word')] : [line]).forEach(el => el.animate([0, -7, 7, -5, 5, -2, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 320, delay: -past }));
+  if (bad && past < 700) [...line.children].forEach(i => i.animate([1, .2, 1, .2, 1].map(opacity => ({ opacity })), { duration: 700, delay: -past }));
   motion.box = false;                          // the typing box isn't redrawn, so it only needs starting once
 };
 const nudge = (kind, row) => { motion = { kind, row, slot: O, from: performance.now(), box: kind === 'shake' }; move(); };
@@ -11785,6 +11791,7 @@ let sure = 0;
 const calm = () => { if (!sure) return; clearTimeout(sure); sure = 0; sayO(start()); $('o-quit').textContent = 'Give up'; $('o-quit').classList.remove('main'); };
 $('o-quit').onclick = () => {
   if (!W || ended()) return;
+  settle();
   if (!sure) { $('o-quit').textContent = 'Sure?'; $('o-quit').classList.add('main'); sayO(S.over.mode === 'daily' ? "Tap again to give up. You'll lose today's daily and can't restart it." : 'Tap again to give up. You can restart it afterwards.'); sure = setTimeout(calm, 4000); return; }
   O.over = O.quit = true; prefill(); drawOver(); sayO(why()); save(); gameOver();
 };
@@ -11861,6 +11868,12 @@ const restart = () => {
 
 // The first two letters are locked: edits that would touch them only affect what comes after
 $('o-word').addEventListener('beforeinput', e => {
+  if (e.inputType !== 'insertLineBreak' && settle()) {                         // the first key after a rejected word starts a new one
+    if (!e.cancelable) return;
+    e.preventDefault(); const t = (e.data || '').toLowerCase().trim(), two = Overlap.tail(lastWord());
+    if (t) { e.target.value = (t.startsWith(two) && t.length > 2 ? t : two + t).slice(0, 24); e.target.oninput(); }
+    return;
+  }
   const b = e.target, pair = W && !ended() ? Overlap.tail(lastWord()) : ''; if (!pair || !b.value.toLowerCase().startsWith(pair)) return;
   const from = b.selectionStart, to = b.selectionEnd, del = e.inputType.startsWith('delete');
   if (from === 0 && to >= 2 && !del && (e.data || '').toLowerCase().trim().startsWith(pair)) return;   // a whole new word pasted in
@@ -11881,9 +11894,9 @@ $('o-word').oninput = () => {
   if (!W.all.has(t)) sayO('Keep going.');
   else sayO(e === Overlap.head(Q.goal) ? `${up(t)} ends in ${up(e)}. That reaches the goal.` : `${up(t)} is a word. The next one would start with ${up(e)}.`);
 };
-const no = t => { sayO(t); nudge('shake', O.words.length + 1); };
+const no = t => { sayO(t); bad = setTimeout(settle, 800); nudge('shake', O.words.length + 1); $('o-word').focus({ preventScroll: true }); };
 $('o-form').onsubmit = e => {
-  e.preventDefault(); if (!W || ended()) return;
+  e.preventDefault(); if (!W || ended() || bad) return;
   const w = $('o-word').value.toLowerCase().trim(), need = Overlap.tail(lastWord());
   if (!/^[a-z]*$/.test(w)) return no('Use letters only.');
   if (!w.startsWith(need)) return no(`The next word has to start with ${up(need)}.`);
@@ -11899,6 +11912,7 @@ $('o-form').onsubmit = e => {
 };
 $('o-hint').onclick = () => {
   if (ended()) return;
+  settle();
   if (O.tip?.at === lastWord()) { $('o-word').value = O.tip.w; drawOver(); return sayO(`${up(O.tip.w)} works. Press Add to use it.`); }
   const way = best(); O.hints++; O.tip = { at: lastWord(), w: way[0] }; drawOver(); save();
   sayO(`Hint used: +1 move. Look for a word that starts with ${up(Overlap.head(way[0]))} and ends in ${up(Overlap.tail(way[0]))}. ${plural(way.length, 'more word')} will finish it.`);
@@ -12217,6 +12231,7 @@ const loadWords = () => {
 const press = k => {
   if (ended()) return;
   const box = $('o-word'), pair = Overlap.tail(lastWord());
+  if (k !== 'enter' && settle() && k === 'back') return;
   if (k === 'enter') return $('o-form').requestSubmit ? $('o-form').requestSubmit() : $('o-add').click();
   if (!box.value.startsWith(pair)) box.value = pair;
   if (k === 'back') { if (box.value.length > 2) box.value = box.value.slice(0, -1); }
