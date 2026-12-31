@@ -224,7 +224,7 @@
     #lofiPlayer.minimized #lofiBody{display:none!important;}
     #lofiPlayer.playing  #lofiThumb{animation:lofiSpin 6s linear infinite;}
     @keyframes lofiSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-    #lofiPlayer .lp-bar{display:flex!important;align-items:center;padding:7px 10px;
+    #lofiPlayer .lp-bar{display:flex!important;cursor:pointer;align-items:center;padding:7px 10px;
       background:#1a1a1a!important;border-bottom:1px solid #2a2a2a!important;
       gap:6px;user-select:none;margin:0!important;}
     #lofiPlayer .lp-dots{display:flex!important;gap:5px;align-items:center;}
@@ -262,9 +262,7 @@
     @media(max-width:480px){#lofiPlayer{bottom:16px!important;right:16px!important;width:210px;}}
   </style>
 
-  <div id="lofi-yt" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;top:-9999px;left:-9999px;"></div>
-
-  <div id="lofiPlayer">
+  <div id="lofiPlayer" class="minimized">
     <div class="lp-bar">
       <div class="lp-dots">
         <button class="lp-dot lp-close" aria-hidden="true"></button>
@@ -291,106 +289,7 @@
     </div>
   </div>
 
-  <script>
-  (function () {
-    var VIDEO_ID = 'X4VbdwhkE10';
-    var LS = { playing:'lofi_playing', volume:'lofi_volume', minimized:'lofi_minimized' };
-    var ytPlayer = null, isPlaying = false, minimized = false;
-    var savedVol = parseInt(localStorage.getItem(LS.volume) || '50');
-
-    document.getElementById('lofiVol').value = savedVol;
-    if (localStorage.getItem(LS.minimized) === 'true') {
-      minimized = true;
-      document.getElementById('lofiPlayer').classList.add('minimized');
-    }
-
-    var tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tag);
-
-    window.onYouTubeIframeAPIReady = function () {
-      ytPlayer = new YT.Player('lofi-yt', {
-        videoId: VIDEO_ID,
-        playerVars: {
-          autoplay:0, controls:0, disablekb:1,
-          loop:1, playlist:VIDEO_ID,
-          iv_load_policy:3, modestbranding:1, rel:0
-        },
-        events: {
-          onReady: function (e) {
-            e.target.setVolume(savedVol);
-
-            if (localStorage.getItem(LS.playing) !== 'true') return;
-
-            /* Attempt immediate autoplay — works on Chrome after first play */
-            e.target.playVideo();
-
-            /*
-             * Firefox & Safari block autoplay until a user gesture occurs
-             * on the current page. After 800ms, if we're still not playing,
-             * attach a one-time listener to the first interaction
-             * (scroll, click, keypress, touch) and resume then.
-             * Users almost always scroll or click within a second of landing,
-             * so this feels near-seamless across all browsers.
-             */
-            setTimeout(function () {
-              if (isPlaying) return; /* Chrome already got it */
-
-              var EVENTS = ['click','mousedown','keydown','scroll','touchstart'];
-              var fired  = false;
-
-              function resumeOnGesture() {
-                if (fired) return;
-                fired = true;
-                EVENTS.forEach(function (ev) {
-                  document.removeEventListener(ev, resumeOnGesture, true);
-                });
-                if (!isPlaying && ytPlayer && typeof ytPlayer.playVideo === 'function') {
-                  ytPlayer.playVideo();
-                }
-              }
-
-              EVENTS.forEach(function (ev) {
-                document.addEventListener(ev, resumeOnGesture, {
-                  capture: true,
-                  passive: true,
-                  once:    true
-                });
-              });
-            }, 800);
-          },
-
-          onStateChange: function (e) {
-            setPlayState(e.data === YT.PlayerState.PLAYING);
-          }
-        }
-      });
-    };
-
-    function setPlayState(p) {
-      isPlaying = p;
-      document.getElementById('lofiPlay').textContent = p ? '\u23F8' : '\u25B6';
-      document.getElementById('lofiPlay').setAttribute('aria-label', p ? 'Pause' : 'Play');
-      document.getElementById('lofiStatus').textContent = p ? '\u266A now playing' : '\u2014 paused';
-      document.getElementById('lofiPlayer').classList.toggle('playing', p);
-      localStorage.setItem(LS.playing, p ? 'true' : 'false');
-    }
-
-    document.getElementById('lofiPlay').addEventListener('click', function () {
-      if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
-      isPlaying ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
-    });
-    document.getElementById('lofiVol').addEventListener('input', function () {
-      if (ytPlayer && typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(+this.value);
-      localStorage.setItem(LS.volume, this.value);
-    });
-    document.getElementById('lofiToggle').addEventListener('click', function () {
-      minimized = !minimized;
-      document.getElementById('lofiPlayer').classList.toggle('minimized', minimized);
-      localStorage.setItem(LS.minimized, minimized ? 'true' : 'false');
-    });
-  })();
-  </script>
+  <script src="/lofi-player.js"></script>
   <!-- ──────────────────────────────────────────────────────── -->
 
 </body>
