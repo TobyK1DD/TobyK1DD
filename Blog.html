@@ -1209,6 +1209,7 @@
     });
 
     /* ===== LOAD DATA ===== */
+    let postPages = {};  // post id → its page under /blog/
     async function loadPosts() {
       const { data, error } = await db.from('blog_posts').select('*').order('created_at', { ascending: false });
       if (error) {
@@ -1216,6 +1217,7 @@
         return;
       }
       window._cachedPosts = data || [];
+      postPages = await blogPages;
       renderPosts(window._cachedPosts);
     }
 
@@ -1289,15 +1291,8 @@
       const extraImgs = (p.images||[]).slice(1).map((img,i) => `<img src="${esc(img)}" class="lb-trigger" data-pid="${esc(p.id)}" data-idx="${i+1}" alt="Post image" />`).join('');
       const galleryHtml = extraImgs ? `<div class="post-gallery">${extraImgs}</div>` : '';
       const adminHtml = isAdmin ? `<div class="post-actions"><button class="btn-ghost" onclick="openEditModal('${esc(p.id)}')">✏️ Edit</button><button class="btn-danger" onclick="deletePost('${esc(p.id)}')">🗑️ Delete</button></div>` : '';
-      return `<article class="post-card" id="post-${esc(p.id)}">${heroHtml}<div class="post-body"><div class="post-meta">${p.pinned ? '<span class="tag">📌 Pinned</span>' : ''}<span class="post-date">${dateStr} · ${readingTime(p.content)}</span><div class="post-tags">${tagsHtml}</div></div><h2 class="post-title"><a href="post.html?id=${esc(p.id)}" class="post-title-link">${esc(p.title)}</a></h2><div class="post-content">${p.excerpt ? `<p>${esc(p.excerpt)}</p>` : renderContent(p.content)}</div>${galleryHtml}${adminHtml}<div style="padding:10px 0 4px"><a href="post.html?id=${esc(p.id)}" class="read-more-btn">Read post →</a></div></div><div class="comment-toggle-row"><button class="comment-toggle-btn" onclick="toggleComments('${p.id}')">💬 <span id="cmt-count-${p.id}">·</span> Comments</button></div><div class="comments-section" id="comments-${p.id}"></div></article>`;
+      return `<article class="post-card" id="post-${esc(p.id)}">${heroHtml}<div class="post-body"><div class="post-meta">${p.pinned ? '<span class="tag">📌 Pinned</span>' : ''}<span class="post-date">${dateStr} · ${readingTime(p.content)}</span><div class="post-tags">${tagsHtml}</div></div><h2 class="post-title"><a href="${esc(postUrl(p, postPages))}" class="post-title-link">${esc(p.title)}</a></h2><div class="post-content">${p.excerpt ? `<p>${esc(p.excerpt)}</p>` : renderContent(p.content)}</div>${galleryHtml}${adminHtml}<div style="padding:10px 0 4px"><a href="${esc(postUrl(p, postPages))}" class="read-more-btn">Read post →</a></div></div><div class="comment-toggle-row"><button class="comment-toggle-btn" onclick="toggleComments('${p.id}')">💬 <span id="cmt-count-${p.id}">·</span> Comments</button></div><div class="comments-section" id="comments-${p.id}"></div></article>`;
     }
-
-    function renderContent(c) {
-      if (!c) return '';
-      if (/<[a-zA-Z][\s\S]*>/.test(c)) return c;
-      return esc(c).replace(/\n/g,'<br>');
-    }
-    function esc(s) { return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
     /* ===== RENDER SIDEBAR ===== */
     function renderSidebar() {

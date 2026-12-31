@@ -1,4 +1,4 @@
-# Simple workflow for deploying static content to GitHub Pages
+# Builds the blog post pages, then publishes the site to GitHub Pages
 name: Deploy static content to Pages
 
 on:
@@ -6,38 +6,71 @@ on:
   push:
     branches: ["main"]
 
+  # Checks that the blog pages still build. Pull requests are never published.
+  pull_request:
+
+  # Looks for new, edited, scheduled and deleted blog posts every 15 minutes
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
 # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
-  group: "pages"
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+      actions: write   # only for "Keep the schedule on"
+    outputs:
+      changed: ${{ steps.blog.outputs.changed }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build blog post pages and sitemap
+        id: blog
+        run: node tools/build-blog.mjs
+        env:
+          TZ: Europe/London
+      # A scheduled run stops here when no post has changed
+      - name: Setup Pages
+        if: github.event_name != 'pull_request' && (github.event_name != 'schedule' || steps.blog.outputs.changed == 'true')
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        if: github.event_name != 'pull_request' && (github.event_name != 'schedule' || steps.blog.outputs.changed == 'true')
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
+      # GitHub turns schedules off after 60 days without a commit. Enabling it again resets that.
+      - name: Keep the schedule on
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/static.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && (github.event_name != 'schedule' || needs.build.outputs.changed == 'true')
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Upload entire repository
-          path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
