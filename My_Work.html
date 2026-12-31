@@ -9,17 +9,17 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/icon-192.png">
     <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('darkmode');}catch(e){}</script>
-    <meta name="description" content="Three live products built solo: CertReady (CompTIA A+ SaaS), Lofi Pomodoro (multiplayer timer), and Code School (JS learning platform).">
+    <meta name="description" content="Four live products built solo: CertReady (CompTIA A+ SaaS), Lofi Pomodoro (multiplayer timer), Code School (JS learning platform), and Overlap (daily word puzzle).">
   <meta property="og:type"        content="website">
   <meta property="og:title"       content="My Work — TobyK1DD">
-  <meta property="og:description" content="Three live products built solo: CertReady (CompTIA A+ SaaS), Lofi Pomodoro (multiplayer timer), and Code School (JS learning platform).">
+  <meta property="og:description" content="Four live products built solo: CertReady (CompTIA A+ SaaS), Lofi Pomodoro (multiplayer timer), Code School (JS learning platform), and Overlap (daily word puzzle).">
   <meta property="og:url"         content="https://tobyk1dd.com/My_Work.html">
   <meta property="og:image"       content="https://tobyk1dd.com/og-image.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="My Work — TobyK1DD">
-  <meta name="twitter:description" content="Three live products built solo: CertReady (CompTIA A+ SaaS), Lofi Pomodoro (multiplayer timer), and Code School (JS learning platform).">
+  <meta name="twitter:description" content="Four live products built solo: CertReady (CompTIA A+ SaaS), Lofi Pomodoro (multiplayer timer), Code School (JS learning platform), and Overlap (daily word puzzle).">
   <meta name="twitter:image"       content="https://tobyk1dd.com/og-image.png">
     <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -99,6 +99,36 @@
     .st { color: #3cba6f; }
     .cm { color: #555; }
     .tx { color: #ccc; }
+
+    .preview-overlap {
+      background: #1c1220;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ov-rows { display: flex; flex-direction: column; gap: 5px; }
+    .ov-row { display: flex; gap: 4px; }
+    .ov-row span {
+      width: 28px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      background: #fff6ee;
+      color: #1c1220;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.13);
+    }
+    .ov-row .sh { background: #ffe14d; }
+
+    /* four cards: 2 x 2 on desktop (main.css handles tablet and mobile) */
+    @media (min-width: 901px) {
+      .proj-grid { grid-template-columns: repeat(2, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -155,7 +185,7 @@
     <h1 class="hero-logo">TOBYK1DD<span class="logo-dot">.</span></h1>
     <p class="page-eyebrow">// my projects</p>
     <h2 class="page-title">Things I've <em>Built</em></h2>
-    <p class="page-sub">Three live products — each one built and shipped solo.</p>
+    <p class="page-sub">Four live products — each one built and shipped solo.</p>
   </div>
 
   <div class="divider"></div>
@@ -280,6 +310,43 @@
         </div>
       </div>
 
+      <!-- Overlap -->
+      <div class="win proj-win">
+        <div class="winbar">
+          <div class="winbar-title">
+            overlap.app
+            <span class="badge badge-live">LIVE</span>
+          </div>
+          <div class="wbtns">
+            <span class="wbtn r"></span><span class="wbtn y"></span><span class="wbtn g"></span>
+          </div>
+        </div>
+        <div class="proj-preview preview-overlap">
+          <div class="ov-rows" aria-hidden="true">
+            <div class="ov-row"><span>O</span><span>V</span><span>E</span><span>R</span><span>L</span><span class="sh">A</span><span class="sh">P</span></div>
+            <div class="ov-row"><span class="sh">A</span><span class="sh">P</span><span>P</span><span class="sh">L</span><span class="sh">E</span></div>
+            <div class="ov-row"><span class="sh">L</span><span class="sh">E</span><span>M</span><span>O</span><span>N</span></div>
+          </div>
+        </div>
+        <div class="proj-info">
+          <span class="proj-type">Word Game</span>
+          <h3 class="proj-name">Overlap</h3>
+          <p class="proj-desc">Daily word puzzle where each word starts with the last two letters of the one before. Link two words in as few moves as you can and try to match par.</p>
+          <div class="tag-row">
+            <span class="tag">Supabase</span>
+            <span class="tag">PWA</span>
+            <span class="tag">Daily Puzzle</span>
+          </div>
+        </div>
+        <div class="proj-strip">
+          <span class="proj-live">live</span>
+          <a href="https://tobyk1dd.com/overlap.html" class="proj-cta">
+            Open App
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -356,7 +423,7 @@
     #lofiPlayer.minimized #lofiBody{display:none!important;}
     #lofiPlayer.playing  #lofiThumb{animation:lofiSpin 6s linear infinite;}
     @keyframes lofiSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-    #lofiPlayer .lp-bar{display:flex!important;align-items:center;padding:7px 10px;
+    #lofiPlayer .lp-bar{display:flex!important;cursor:pointer;align-items:center;padding:7px 10px;
       background:#1a1a1a!important;border-bottom:1px solid #2a2a2a!important;
       gap:6px;user-select:none;margin:0!important;}
     #lofiPlayer .lp-dots{display:flex!important;gap:5px;align-items:center;}
@@ -394,9 +461,7 @@
     @media(max-width:480px){#lofiPlayer{bottom:16px!important;right:16px!important;width:210px;}}
   </style>
 
-  <div id="lofi-yt" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;top:-9999px;left:-9999px;"></div>
-
-  <div id="lofiPlayer">
+  <div id="lofiPlayer" class="minimized">
     <div class="lp-bar">
       <div class="lp-dots">
         <button class="lp-dot lp-close" aria-hidden="true"></button>
@@ -423,106 +488,7 @@
     </div>
   </div>
 
-  <script>
-  (function () {
-    var VIDEO_ID = 'X4VbdwhkE10';
-    var LS = { playing:'lofi_playing', volume:'lofi_volume', minimized:'lofi_minimized' };
-    var ytPlayer = null, isPlaying = false, minimized = false;
-    var savedVol = parseInt(localStorage.getItem(LS.volume) || '50');
-
-    document.getElementById('lofiVol').value = savedVol;
-    if (localStorage.getItem(LS.minimized) === 'true') {
-      minimized = true;
-      document.getElementById('lofiPlayer').classList.add('minimized');
-    }
-
-    var tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tag);
-
-    window.onYouTubeIframeAPIReady = function () {
-      ytPlayer = new YT.Player('lofi-yt', {
-        videoId: VIDEO_ID,
-        playerVars: {
-          autoplay:0, controls:0, disablekb:1,
-          loop:1, playlist:VIDEO_ID,
-          iv_load_policy:3, modestbranding:1, rel:0
-        },
-        events: {
-          onReady: function (e) {
-            e.target.setVolume(savedVol);
-
-            if (localStorage.getItem(LS.playing) !== 'true') return;
-
-            /* Attempt immediate autoplay — works on Chrome after first play */
-            e.target.playVideo();
-
-            /*
-             * Firefox & Safari block autoplay until a user gesture occurs
-             * on the current page. After 800ms, if we're still not playing,
-             * attach a one-time listener to the first interaction
-             * (scroll, click, keypress, touch) and resume then.
-             * Users almost always scroll or click within a second of landing,
-             * so this feels near-seamless across all browsers.
-             */
-            setTimeout(function () {
-              if (isPlaying) return; /* Chrome already got it */
-
-              var EVENTS = ['click','mousedown','keydown','scroll','touchstart'];
-              var fired  = false;
-
-              function resumeOnGesture() {
-                if (fired) return;
-                fired = true;
-                EVENTS.forEach(function (ev) {
-                  document.removeEventListener(ev, resumeOnGesture, true);
-                });
-                if (!isPlaying && ytPlayer && typeof ytPlayer.playVideo === 'function') {
-                  ytPlayer.playVideo();
-                }
-              }
-
-              EVENTS.forEach(function (ev) {
-                document.addEventListener(ev, resumeOnGesture, {
-                  capture: true,
-                  passive: true,
-                  once:    true
-                });
-              });
-            }, 800);
-          },
-
-          onStateChange: function (e) {
-            setPlayState(e.data === YT.PlayerState.PLAYING);
-          }
-        }
-      });
-    };
-
-    function setPlayState(p) {
-      isPlaying = p;
-      document.getElementById('lofiPlay').textContent = p ? '\u23F8' : '\u25B6';
-      document.getElementById('lofiPlay').setAttribute('aria-label', p ? 'Pause' : 'Play');
-      document.getElementById('lofiStatus').textContent = p ? '\u266A now playing' : '\u2014 paused';
-      document.getElementById('lofiPlayer').classList.toggle('playing', p);
-      localStorage.setItem(LS.playing, p ? 'true' : 'false');
-    }
-
-    document.getElementById('lofiPlay').addEventListener('click', function () {
-      if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
-      isPlaying ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
-    });
-    document.getElementById('lofiVol').addEventListener('input', function () {
-      if (ytPlayer && typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(+this.value);
-      localStorage.setItem(LS.volume, this.value);
-    });
-    document.getElementById('lofiToggle').addEventListener('click', function () {
-      minimized = !minimized;
-      document.getElementById('lofiPlayer').classList.toggle('minimized', minimized);
-      localStorage.setItem(LS.minimized, minimized ? 'true' : 'false');
-    });
-  })();
-  </script>
+  <script src="/lofi-player.js"></script>
   <!-- ──────────────────────────────────────────────────────── -->
 
 </body>
