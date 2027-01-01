@@ -283,11 +283,13 @@ details.mi summary{cursor:pointer;font-weight:700}
   <div id="task" hidden></div>
   <div id="ed"></div>
   <div id="keys" aria-label="Coding keys"></div>
+  <div class="hb" id="hb1" role="separator" aria-orientation="horizontal" aria-label="Resize the editor and the preview" tabindex="0" title="Drag to resize. Double-click to reset."></div>
   <div id="out">
     <div id="cp" hidden aria-live="polite"><div class="cph"><strong>Check results</strong><span class="bar"><i id="cpbar"></i></span><span id="cps"></span><span class="sp"></span><button class="small" id="cpx">Close</button></div><div id="cpb"></div></div>
     <div class="oh ot"><span>Preview</span><select id="vsz" aria-label="Screen size" title="See your page at another screen size"><option value="fit">Fit</option><option value="phone">Phone</option><option value="tablet">Tablet</option><option value="computer">Computer</option></select><span class="sp"></span>
       <button class="small" id="gob" type="button" aria-pressed="false" title="Show the finished look next to yours" hidden>Goal</button><button class="small" id="xrb" type="button" aria-pressed="false" title="See every box on your page">X-ray</button><button class="small" id="big" type="button" aria-pressed="false" title="Fill the screen with the preview">Bigger</button></div>
     <div id="pfw"><div class="pfb"><iframe id="pf" title="Preview of your code" sandbox="allow-scripts allow-modals allow-forms"></iframe></div><div class="pfb" id="gfb" hidden><em>Goal</em><iframe id="gf" title="The finished look" sandbox="allow-scripts allow-modals allow-forms"></iframe></div></div>
+    <div class="hb" id="hb2" role="separator" aria-orientation="horizontal" aria-label="Resize the preview and the console" tabindex="0" title="Drag to resize. Double-click to reset."></div>
     <div id="xri" hidden aria-live="polite"></div>
     <p id="pfmsg" hidden>This browser blocked the preview. Open the app in Chrome, Firefox or from the claude.ai link instead.</p>
     <div class="oh" id="chd"><span>Console</span><span id="cc"></span><input id="pr" placeholder="Answers for prompt(), split with |" aria-label="Answers for prompt calls, separated by a vertical bar"><span class="sp"></span><button class="small" id="clr">Clear</button></div>
@@ -590,6 +592,18 @@ body:has(#lay.kb) header,#lay.kb #seg,#lay.kb #rst,#lay.kb #tidy{display:none}
 #cin{font-size:16px;min-height:44px}#cinf{padding-bottom:max(4px,env(safe-area-inset-bottom))}#out.js{padding-bottom:0}
 body.bigv header{z-index:0}
 }
+/* ---- drag bars ---- */
+.hb{flex:none;height:11px;background:var(--acc);cursor:row-resize;touch-action:none;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none}
+.hb::after{content:"";width:44px;height:4px;border-radius:2px;background:var(--ink);opacity:.45;pointer-events:none}
+.hb:hover,.hb.drag,.hb:focus-visible{background:var(--pri)}.hb:hover::after,.hb.drag::after,.hb:focus-visible::after{background:var(--on);opacity:.9}
+.dragv,.dragv *{cursor:row-resize!important}.dragv iframe{pointer-events:none}
+#out{border-top:0}#xri{border-top:0}#chd{border-top:0}
+#ws.sz #ed{flex:var(--eh) 1 0;min-height:60px}#ws.sz #out{flex:var(--oh) 1 0;min-height:120px}
+#ws.sz #pfw{flex-shrink:1;min-height:40px}#ws.sz #con{flex-shrink:1;min-height:30px}#ws.sz #xri{flex-shrink:1;min-height:30px}
+#out.sz #pfw{flex:0 1 var(--ph)!important;min-height:40px}#out.sz #con{flex:1 1 30px!important;min-height:30px}#out.sz #xri{flex:1 1 60px!important;max-height:none}
+#out.big~.hb,#out.big.xr #hb2{display:none}
+@media(max-width:900px){#hb1{display:none}#hb2{height:22px}.hb::after{width:56px;height:5px}#out.big.xr #hb2{display:flex}#ws.sz #ed,#ws.sz #out{flex:1 1 auto}}
+#out.js.xr #cinf{display:none}
 </style>
 <script type="text/plain" id="xr-src">/* Runs inside the preview. Draws a box round everything, and reports on the one you tap. */
 (() => {
@@ -959,7 +973,7 @@ function loadCode(n) {
   for (const t of ['html', 'css', 'js']) docs[t] = CodeMirror.Doc(saved[t] ?? s[t], MODES[t]);
   setTab(ex >= 0 ? exTab() : n && !isJS(n) ? 'html' : (n ? 'js' : 'html'), true);
   $('auto').checked = P.auto[n] ?? !(n && isJS(n));
-  $('out').classList.toggle('js', !n || isJS(n));
+  $('out').classList.toggle('js', !n || isJS(n)); paintSizes();
   $('wsl').textContent = isProj(n) ? 'Project' : ex >= 0 ? `Exercise ${ex + 1}` : n ? `Lesson ${n} code` : 'Scratchpad';
   paintGoal(); run();
 }
@@ -2217,10 +2231,10 @@ function fitView() {   // draw the page at the chosen width, and shrink it if th
 }
 function bigView(on) {
   $('out').classList.toggle('big', on); $('big').textContent = on ? '✕ Close' : 'Bigger'; $('big').setAttribute('aria-pressed', on);
-  document.body.classList.toggle('bigv', on); fitView(); if (!on && cm) cm.refresh();
+  document.body.classList.toggle('bigv', on); paintSizes(); fitView(); if (!on && cm) cm.refresh();
 }
 function setXray(on) {
-  XR = on; xrSel = null; $('xrb').setAttribute('aria-pressed', on); $('out').classList.toggle('xr', on); paintXray(); tell({k: 'xray', on}); fitView();
+  XR = on; xrSel = null; $('xrb').setAttribute('aria-pressed', on); $('out').classList.toggle('xr', on); paintXray(); paintSizes(); tell({k: 'xray', on}); fitView();
 }
 function paintXray() {
   const r = xrSel, el = $('xri'); el.hidden = !XR; if (!XR) return;
@@ -2363,6 +2377,36 @@ function anPlay(el) {
   playWire(el, up);
 }
 const PLAY3 = {24: ['Position', posPlay], 36: ['Transform', trPlay], 37: ['Animation', anPlay]};
+
+/* ---------- drag bars: editor | preview | console ---------- */
+/* Sizes are kept in P.hs as percentages. The lower bar has one for each way the preview can look, so each keeps its own. */
+const barKey = () => { const c = $('out').classList; return (c.contains('big') ? 'b' : '') + (c.contains('xr') ? 'x' : c.contains('js') ? 'j' : 'h'); };
+function paintSizes() {
+  const s = P.hs || {}, e = s.ed, k = s[barKey()], out = $('out');
+  $('ws').classList.toggle('sz', e > 0); if (e > 0) { $('ws').style.setProperty('--eh', e); $('ws').style.setProperty('--oh', 100 - e); }
+  out.classList.toggle('sz', k > 0); if (k > 0) out.style.setProperty('--ph', k + '%');
+  $('hb1').setAttribute('aria-valuenow', Math.round(barAt($('hb1')))); $('hb2').setAttribute('aria-valuenow', Math.round(barAt($('hb2'))));
+}
+const barParts = b => b.id === 'hb1' ? [$('ed'), $('out')] : [$('pfw'), XR ? $('xri') : $('con')];
+function barAt(b) { const [a, z] = barParts(b), h = a.offsetHeight; return b.id === 'hb1' ? h / (h + z.offsetHeight || 1) * 100 : h / ($('out').clientHeight || 1) * 100; }
+function setBar(b, px) {   // px is how tall the part above the bar should be
+  const [a, z] = barParts(b), one = b.id === 'hb1', room = a.offsetHeight + z.offsetHeight, lo = one ? 70 : 50, hi = room - (one ? [...$('out').children].reduce((t, c) => /^(cp|pfw|con|xri)$/.test(c.id) ? t : t + c.offsetHeight, 75) : 30); if (hi < lo) return;
+  const v = Math.round(Math.min(hi, Math.max(lo, px)) / (one ? room : $('out').clientHeight) * 1000) / 10;
+  (P.hs = P.hs || {})[one ? 'ed' : barKey()] = v; paintSizes();
+}
+function wireBars() {
+  for (const b of [$('hb1'), $('hb2')]) {
+    const done = () => { save(); if (cm) cm.refresh(); };
+    b.onpointerdown = e => {
+      if (e.button) return; e.preventDefault(); b.focus({preventScroll: true}); b.setPointerCapture(e.pointerId); b.classList.add('drag'); document.body.classList.add('dragv');
+      const from = e.clientY, h = barParts(b)[0].offsetHeight; let moved = false;
+      b.onpointermove = ev => { if (!moved && Math.abs(ev.clientY - from) < 3) return; moved = true; setBar(b, h + ev.clientY - from); };
+      b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => { b.onpointermove = b.onpointerup = b.onpointercancel = b.onlostpointercapture = null; b.classList.remove('drag'); document.body.classList.remove('dragv'); if (moved) done(); };
+    };
+    b.ondblclick = () => { if (P.hs) delete P.hs[b.id === 'hb1' ? 'ed' : barKey()]; paintSizes(); done(); };
+    b.onkeydown = e => { if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return; e.preventDefault(); setBar(b, barParts(b)[0].offsetHeight + (e.key === 'ArrowUp' ? -24 : 24)); done(); };
+  }
+}
 
 /* ---------- sidebar ---------- */
 let NAV = {};   // chapters opened or closed by hand
@@ -2678,6 +2722,7 @@ $('lc').addEventListener('click', e => {
 });
 addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); $('run').click(); } });
 /* resize lesson column */
+wireBars(); paintSizes();
 const hd = $('hd');
 if (P.lw) $('split').style.setProperty('--lw', P.lw);
 hd.addEventListener('pointerdown', e => {
