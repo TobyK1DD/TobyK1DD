@@ -215,6 +215,12 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance:none;width:16px
 }
 .week-card strong { color:var(--primary); }
 
+/* ── tip jar ── */
+.tip-text { font-size:13px;line-height:1.4;margin-bottom:10px; }
+.tip-btn { display:block;text-align:center;text-decoration:none;font-size:15px;font-weight:700;color:var(--btn-text);background:var(--btn-bg);border:3px solid var(--border);border-radius:8px;padding:8px 12px;transition:all 0.3s ease; }
+.tip-btn:hover { background:var(--bg);color:var(--text); }
+.tip-btn:focus-visible { outline:3px solid var(--text);outline-offset:2px; }
+
 /* ── footer ── */
 footer { background-color:var(--bg);color:var(--text);text-align:center;margin-top:16px;padding:10px;font-size:13px;opacity:0.65;clear:both; }
 .footer-link { background:none;border:none;font-family:"Sour Gummy",sans-serif;font-size:13px;cursor:pointer;text-decoration:underline;color:var(--text);padding:0; }
@@ -597,6 +603,13 @@ footer { background-color:var(--bg);color:var(--text);text-align:center;margin-t
       <label class="toggle"><input type="checkbox" id="autoMusicToggle" checked><span class="toggle-slider"></span></label>
     </div>
 
+    <!-- tip jar (stays hidden until KOFI_USERNAME is set in the script below) -->
+    <div id="tipJar" hidden>
+      <div class="section-title">☕ Tip jar</div>
+      <p class="tip-text">Enjoying the app? A small tip helps keep it going.</p>
+      <a class="tip-btn" id="tipLink" target="_blank" rel="noopener">Tip me on Ko-fi</a>
+    </div>
+
   </div>
 </div>
 
@@ -606,6 +619,16 @@ footer { background-color:var(--bg);color:var(--text);text-align:center;margin-t
 </footer>
 
 <script>
+// ══════════════════════════════════════════════
+//  TIP JAR
+//  Put your Ko-fi username here (the part after ko-fi.com/).
+// ══════════════════════════════════════════════
+const KOFI_USERNAME = 'tobyk1dd';
+if (KOFI_USERNAME) {
+  document.getElementById('tipLink').href = 'https://ko-fi.com/' + encodeURIComponent(KOFI_USERNAME);
+  document.getElementById('tipJar').hidden = false;
+}
+
 // ══════════════════════════════════════════════
 //  STREAMS
 // ══════════════════════════════════════════════
@@ -1240,12 +1263,19 @@ async function doSignup() {
   setMsg('suMsg','Creating account…','');
 
   // check username not taken
-  const { data: existing } = await sb.rpc('username_taken', { p_username: username });
+  const { data: existing } = await sb.from('profiles').select('id').eq('username', username).maybeSingle();
   if (existing) return setMsg('suMsg','That username is already taken.','err');
 
-  // create auth user; the database creates the profile row from this username
-  const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { username } } });
+  // create auth user
+  const { data, error } = await sb.auth.signUp({ email, password: pass });
   if (error) return setMsg('suMsg', error.message, 'err');
+
+  // insert profile row
+  await sb.from('profiles').insert({
+    id:       data.user.id,
+    username: username,
+    email:    email,
+  });
 
   setMsg('suMsg','Account created! Welcome, '+username+' ✿','ok');
   currentUser    = data.user;
@@ -1263,14 +1293,13 @@ async function doLogin() {
 
   setMsg('liMsg','Signing in…','');
 
-  // the username-login function checks the password, so emails are never sent to the browser
-  const { data: tokens, error: loginErr } = await sb.functions.invoke('username-login', { body: { username, password: pass } });
-  if (loginErr) {
-    const reply = loginErr.context instanceof Response ? await loginErr.context.json().catch(() => ({})) : {};
-    return setMsg('liMsg', reply.error || 'Could not sign in. Please check your connection and try again.', 'err');
-  }
-  const { data, error } = await sb.auth.setSession(tokens);
-  if (error) return setMsg('liMsg', error.message, 'err');
+  // look up email by username
+  const { data: profile, error: profileErr } = await sb
+    .from('profiles').select('email').eq('username', username).maybeSingle();
+  if (profileErr || !profile) return setMsg('liMsg','No account found for that username.','err');
+
+  const { data, error } = await sb.auth.signInWithPassword({ email: profile.email, password: pass });
+  if (error) return setMsg('liMsg','Incorrect password.','err');
 
   await onSignedIn(data.user);
   setMsg('liMsg','Welcome back, '+username+'! ✿','ok');
@@ -1282,7 +1311,7 @@ async function doForgot() {
   const email = document.getElementById('fpEmail').value.trim().toLowerCase();
   if (!email) return setMsg('fpMsg','Please enter your email.','err');
   setMsg('fpMsg','Sending reset email…','');
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL('/reset.html?from=lofi', window.location.origin).href });
+  const { error } = await sb.auth.resetPasswordForEmail(email);
   if (error) return setMsg('fpMsg', error.message, 'err');
   setMsg('fpMsg','Reset email sent! Check your inbox ✿','ok');
 }
@@ -1366,9 +1395,8 @@ function updateAcctBtns(prof) {
   if (session) await onSignedIn(session.user);
 
   // listen for auth state changes (e.g. tab focus after password reset)
-  sb.auth.onAuthStateChange((event, session) => {
-    // deferred: calling Supabase inside this callback can lock up setSession
-    if (event === 'SIGNED_IN' && session) setTimeout(() => onSignedIn(session.user), 0);
+  sb.auth.onAuthStateChange(async (event, session) => {
+    if (event === 'SIGNED_IN' && session) await onSignedIn(session.user);
     if (event === 'SIGNED_OUT') { currentUser=null; currentProfile=null; updateAcctBtns(null); }
   });
 })();
